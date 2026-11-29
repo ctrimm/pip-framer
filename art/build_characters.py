@@ -23,7 +23,7 @@ STYLES = {
                   palette=dict(dog=("#E89B4E", "#8A4F28"), cat=("#F2A65A", "#C4622D"), goldfish=("#FF7A2F", "#FFB347")),
                   bg="#FFF3E3"),
     # Matte modelling clay: soft, slightly translucent, fingerprinted surface.
-    "clay": dict(rough=0.78, coat=0.0, coat_rough=0.3, sss=0.25, sheen=0.0, bump=0.35, bump_scale=9.0,
+    "clay": dict(rough=0.74, coat=0.0, coat_rough=0.3, sss=0.25, sheen=0.0, bump=0.5, bump_scale=14.0,
                  palette=dict(dog=("#E2B07A", "#9C6B47"), cat=("#C9C2B8", "#7E766C"), goldfish=("#F08A4B", "#F5C16C")),
                  bg="#F4EDE4"),
     # Felt plush: fuzzy sheen, very matte, stitched-toy proportions.
@@ -37,6 +37,14 @@ STYLES = {
 }
 
 FLAT = {"on": False}
+
+# Round-2 variants within the chosen Clay direction
+TWEAK = {"eye": 1.0}
+VARIANTS = {
+    "classic": dict(eye=1.0, palette=None),
+    "bigeyes": dict(eye=1.3, palette=None),
+    "colourway": dict(eye=1.15, palette=dict(dog=("#F3E4CF", "#A8693E"), cat=("#EE9F57", "#C4652C"), goldfish=("#E8452F", "#FFF4E8"))),
+}
 
 INK = "#1E1612"
 BLUSH = "#F59A9A"
@@ -188,6 +196,7 @@ def tube(name, points, radius, mat, taper=None, parent=None):
 
 def eye(name, loc, r, style, parent, look=(0.0, -1.0, 0.0)):
     """Glossy ink eye with two catch-lights."""
+    r *= TWEAK["eye"]
     ink = make_mat(name + "_ink", INK, style, rough=0.08, coat=1.0, sss=0.0, sheen=0.0, bump=0.0)
     white = make_mat(name + "_hl", "#FFFFFF", style, rough=0.2, coat=0.0, sss=0.0, sheen=0.0, bump=0.0, emission="#FFFFFF")
     e = sphere(name, loc, (r, r * 0.7, r * 1.12), ink, parent=parent)
@@ -442,15 +451,20 @@ def stage_scene(style, species, size, samples, transparent):
     s.camera = cam
 
 
-def render(style_name, species, out, size=640, samples=64, stage="grown", transparent=True, yaw_deg=22):
+def render(style_name, species, out, size=640, samples=64, stage="grown", transparent=True, yaw_deg=22, variant="classic"):
     reset()
-    style = STYLES[style_name]
+    style = dict(STYLES[style_name])
+    v = VARIANTS[variant]
+    TWEAK["eye"] = v["eye"]
+    if v["palette"]:
+        style["palette"] = v["palette"]
     FLAT["on"] = bool(style.get("flat"))
     root = BUILDERS[species](style, stage)
     root.rotation_euler = (0, 0, math.radians(yaw_deg))
     stage_scene(style, species, size, samples, transparent)
     os.makedirs(out, exist_ok=True)
-    path = os.path.join(out, f"{style_name}-{species}-{stage}.png")
+    name = f"{style_name}-{species}-{stage}" + ("" if variant == "classic" else f"-{variant}")
+    path = os.path.join(out, name + ".png")
     bpy.context.scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
     return path
@@ -464,8 +478,10 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "renders"))
     ap.add_argument("--size", type=int, default=640)
     ap.add_argument("--samples", type=int, default=64)
+    ap.add_argument("--variants", default="classic")
     a = ap.parse_args()
     for st in a.styles.split(","):
         for sp in a.species.split(","):
             for stage in a.stages.split(","):
-                print("rendered", render(st, sp, a.out, a.size, a.samples, stage))
+                for v in a.variants.split(","):
+                    print("rendered", render(st, sp, a.out, a.size, a.samples, stage, variant=v))

@@ -25,18 +25,22 @@ ap.add_argument("--species", default="dog,cat,goldfish")
 ap.add_argument("--stage", default="grown")
 ap.add_argument("--out", required=True)
 ap.add_argument("--cell", type=int, default=360)
+ap.add_argument("--variants", default="", help="comma list; rows become variants of the first style")
 a = ap.parse_args()
 styles, species, S = a.styles.split(","), a.species.split(","), a.cell
+VLABEL = {"classic": "1 · Classic", "bigeyes": "2 · Big eyes", "colourway": "3 · New colourway"}
+rows = [(styles[0], v) for v in a.variants.split(",")] if a.variants else [(st, "classic") for st in styles]
 left, top = 250, 44
-sheet = Image.new("RGB", (left + len(species) * S, top + len(styles) * S), "#FFFFFF")
+sheet = Image.new("RGB", (left + len(species) * S, top + len(rows) * S), "#FFFFFF")
 d = ImageDraw.Draw(sheet)
 font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
 for c, sp in enumerate(species):
     d.text((left + c * S + S // 2 - 40, 10), sp.capitalize(), fill="#2A2018", font=font)
-for r, st in enumerate(styles):
-    d.text((14, top + r * S + S // 2 - 12), LABEL.get(st, st), fill="#2A2018", font=font)
+for r, (st, v) in enumerate(rows):
+    d.text((14, top + r * S + S // 2 - 12), VLABEL[v] if a.variants else LABEL.get(st, st), fill="#2A2018", font=font)
     for c, sp in enumerate(species):
-        im = Image.open(os.path.join(a.renders, f"{st}-{sp}-{a.stage}.png")).convert("RGBA").resize((S, S))
+        fn = f"{st}-{sp}-{a.stage}" + ("" if v == "classic" else f"-{v}") + ".png"
+        im = Image.open(os.path.join(a.renders, fn)).convert("RGBA").resize((S, S))
         cell = Image.new("RGBA", (S, S), BG.get(st, "#FFFFFF"))
         cell.alpha_composite(contact_shadow(im))
         cell.alpha_composite(im)
