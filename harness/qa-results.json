@@ -1,0 +1,479 @@
+{
+  "product": "Pip",
+  "component": "component/Pip.tsx",
+  "ranAt": "2026-11-29T22:26:55.782Z",
+  "environment": {
+    "runner": "harness/qa.mjs",
+    "browser": "Chromium (Playwright, headless), timezone America/New_York",
+    "clock": "Injected via window.__PIP_QA__ (query ?at=…)",
+    "note": "Gates run against the component source bundled with a `framer` stand-in (harness/shim/framer.tsx) and framer-motion 11.15.0. Framer-side checks are tracked in SUBMISSION_CHECKLIST.md."
+  },
+  "allPass": true,
+  "gates": [
+    {
+      "gate": 1,
+      "name": "All 3 species × 3 stages render with no console errors",
+      "pass": true,
+      "evidence": {
+        "rendered": 9,
+        "perPet": [
+          {
+            "pet": "dog-baby",
+            "stage": "baby",
+            "shapes": 18
+          },
+          {
+            "pet": "dog-kid",
+            "stage": "kid",
+            "shapes": 20
+          },
+          {
+            "pet": "dog-grown",
+            "stage": "grown",
+            "shapes": 21
+          },
+          {
+            "pet": "cat-baby",
+            "stage": "baby",
+            "shapes": 17
+          },
+          {
+            "pet": "cat-kid",
+            "stage": "kid",
+            "shapes": 18
+          },
+          {
+            "pet": "cat-grown",
+            "stage": "grown",
+            "shapes": 19
+          },
+          {
+            "pet": "goldfish-baby",
+            "stage": "baby",
+            "shapes": 9
+          },
+          {
+            "pet": "goldfish-kid",
+            "stage": "kid",
+            "shapes": 9
+          },
+          {
+            "pet": "goldfish-grown",
+            "stage": "grown",
+            "shapes": 9
+          }
+        ],
+        "catStageFeatures": {
+          "kidStripes": true,
+          "grownRuff": true,
+          "babyHasNoStripes": true
+        },
+        "consoleErrors": [],
+        "screenshot": "screenshots/gate01-species-stages.png"
+      }
+    },
+    {
+      "gate": 2,
+      "name": "Pupils track the cursor; blink cycle runs; tap produces squash + happy face",
+      "pass": true,
+      "evidence": {
+        "pupilOffsetCursorLeft": -1.44,
+        "pupilOffsetCursorRight": 1.5,
+        "pupilTravelClampUnits": 1.5,
+        "blinksIn8s": 2,
+        "tap": {
+          "minScaleY": 0.8,
+          "happyFace": true
+        }
+      }
+    },
+    {
+      "gate": 3,
+      "name": "Feed +35 with eating animation; Play +35 over ~5 s; Nap toggles sleep and Rest recovery",
+      "pass": true,
+      "evidence": {
+        "dog": {
+          "feedDelta": 35,
+          "feedActivity": "feed",
+          "feedEndedBy3s": true
+        },
+        "cat": {
+          "feedDelta": 35,
+          "feedActivity": "feed",
+          "feedEndedBy3s": true
+        },
+        "goldfish": {
+          "feedDelta": 35,
+          "feedActivity": "feed",
+          "feedEndedBy3s": true
+        },
+        "play": {
+          "playDelta": 35,
+          "restDelta": -5,
+          "activeAt4500ms": "play",
+          "activeAt5500ms": null
+        },
+        "playEndsEarly": true,
+        "nap": {
+          "asleepAfterNap": true,
+          "restAfter1h": 52,
+          "snacksAfter1h": 78,
+          "awakeAfterSecondNap": true
+        }
+      }
+    },
+    {
+      "gate": 4,
+      "name": "Decay math: rates per hour at Chill/Normal/Needy, asleep recovery, live injected clock",
+      "pass": true,
+      "evidence": {
+        "expected": {
+          "chill": {
+            "awake2h": {
+              "snacks": 76,
+              "play": 77,
+              "rest": 75
+            },
+            "asleep2h": {
+              "snacks": 78,
+              "play": 78.5,
+              "rest": 92
+            }
+          },
+          "normal": {
+            "awake2h": {
+              "snacks": 72,
+              "play": 74,
+              "rest": 70
+            },
+            "asleep2h": {
+              "snacks": 76,
+              "play": 77,
+              "rest": 100
+            }
+          },
+          "needy": {
+            "awake2h": {
+              "snacks": 64,
+              "play": 68,
+              "rest": 60
+            },
+            "asleep2h": {
+              "snacks": 72,
+              "play": 74,
+              "rest": 100
+            }
+          }
+        },
+        "measured": {
+          "chill": {
+            "awake2h": {
+              "snacks": 76,
+              "play": 77,
+              "rest": 75
+            },
+            "asleep2h": {
+              "snacks": 78,
+              "play": 78.5,
+              "rest": 92
+            }
+          },
+          "normal": {
+            "awake2h": {
+              "snacks": 72,
+              "play": 74,
+              "rest": 70
+            },
+            "asleep2h": {
+              "snacks": 76,
+              "play": 77,
+              "rest": 100
+            }
+          },
+          "needy": {
+            "awake2h": {
+              "snacks": 64,
+              "play": 68,
+              "rest": 60
+            },
+            "asleep2h": {
+              "snacks": 72,
+              "play": 74,
+              "rest": 100
+            }
+          }
+        },
+        "liveNormal2hFrom80": {
+          "snacks": 71.99968233344184,
+          "play": 73.99976175008138,
+          "rest": 69.9996029168023
+        }
+      }
+    },
+    {
+      "gate": 5,
+      "name": "Persistence round-trip survives reload; a 24 h absence decays by the 12 h cap",
+      "pass": true,
+      "evidence": {
+        "storageKey": "pip-pet:g5",
+        "beforeReload": {
+          "meters": {
+            "snacks": 55,
+            "play": 55,
+            "rest": 55
+          },
+          "care": 5
+        },
+        "afterReload": {
+          "meters": {
+            "snacks": 54.999674777832034,
+            "play": 54.999756083374024,
+            "rest": 54.99959347229004
+          },
+          "care": 5
+        },
+        "absence": {
+          "hours": 24,
+          "startMeters": {
+            "snacks": 90,
+            "play": 90,
+            "rest": 90
+          },
+          "afterReturn": {
+            "snacks": 42,
+            "play": 54,
+            "rest": 30
+          },
+          "expected12h": {
+            "snacks": 42,
+            "play": 54,
+            "rest": 30
+          },
+          "uncapped24hWouldBe": {
+            "snacks": 0,
+            "play": 18,
+            "rest": 0
+          }
+        }
+      }
+    },
+    {
+      "gate": 6,
+      "name": "Stage thresholds: 24 → Baby, 25 → Kid, 90 → Grown; override beats Auto",
+      "pass": true,
+      "evidence": {
+        "thresholds": {
+          "0": "baby",
+          "24": "baby",
+          "25": "kid",
+          "89": "kid",
+          "90": "grown",
+          "200": "grown"
+        },
+        "autoAtCare0": "baby",
+        "overrideGrownAtCare0": "grown",
+        "care": 0
+      }
+    },
+    {
+      "gate": 7,
+      "name": "Night window: 23:30 local → starts asleep; a click wakes it",
+      "pass": true,
+      "evidence": {
+        "at2330": {
+          "asleep": true,
+          "mood": "asleep",
+          "local": "Sun Nov 29 2026 23:30:00 GMT-0500 (Eastern Standard Time)",
+          "label": "Pip, a dog, asleep. Tap to wake."
+        },
+        "afterClick": {
+          "asleep": false,
+          "mood": "content"
+        },
+        "at1400Asleep": false,
+        "window": "22:00–07:00 (defaults)",
+        "screenshot": "screenshots/gate07-night-asleep.png"
+      }
+    },
+    {
+      "gate": 8,
+      "name": "Hidden tab: no decay and no animation frames while hidden",
+      "pass": true,
+      "evidence": {
+        "framesWhileVisible500ms": 31,
+        "framesWhileHidden2500ms": 0,
+        "snacksWhenHidden": 69.9986,
+        "snacksAfter1hHiddenThenVisible": 69.9972,
+        "resumed": true
+      }
+    },
+    {
+      "gate": 9,
+      "name": "Reduced motion: no patrol or vignette motion; Feed (and Play's meter effect) still work",
+      "pass": true,
+      "evidence": {
+        "patrolDx": 0,
+        "fishMove": 0,
+        "playVignette": null,
+        "playDelta": 35,
+        "feedDelta": 35,
+        "moveDuringCare": 0,
+        "frames": 317
+      }
+    },
+    {
+      "gate": 10,
+      "name": "Pod: fixed position; × hides and the hide persists across reload; page outside stays clickable",
+      "pass": true,
+      "evidence": {
+        "geometry": {
+          "position": "fixed",
+          "right": 16,
+          "bottom": 16,
+          "w": 200,
+          "h": 256
+        },
+        "afterScroll600": {
+          "right": 16,
+          "bottom": 16
+        },
+        "hiddenNow": true,
+        "hiddenAfterReload": true,
+        "pageClicksBeforeHide": "page button + corner probe clicked (Playwright click would throw if covered)",
+        "ownerCanDisableX": true,
+        "screenshot": "screenshots/gate10-pod.png"
+      }
+    },
+    {
+      "gate": 11,
+      "name": "Every control changes what it names (20 controls)",
+      "pass": true,
+      "evidence": {
+        "checks": 21,
+        "table": [
+          {
+            "control": "species",
+            "pass": true
+          },
+          {
+            "control": "petName",
+            "pass": true
+          },
+          {
+            "control": "petId",
+            "pass": true
+          },
+          {
+            "control": "mode",
+            "pass": true
+          },
+          {
+            "control": "podCorner",
+            "pass": true
+          },
+          {
+            "control": "allowHide",
+            "pass": true
+          },
+          {
+            "control": "size",
+            "pass": true
+          },
+          {
+            "control": "size (pod)",
+            "pass": true
+          },
+          {
+            "control": "primaryColor",
+            "pass": true
+          },
+          {
+            "control": "secondaryColor",
+            "pass": true
+          },
+          {
+            "control": "habitatColor",
+            "pass": true
+          },
+          {
+            "control": "habitatStyle",
+            "pass": true
+          },
+          {
+            "control": "showMeters",
+            "pass": true
+          },
+          {
+            "control": "visitorButtons",
+            "pass": true
+          },
+          {
+            "control": "visitorButtons none",
+            "pass": true
+          },
+          {
+            "control": "decaySpeed",
+            "pass": true
+          },
+          {
+            "control": "stage",
+            "pass": true
+          },
+          {
+            "control": "greeting",
+            "pass": true
+          },
+          {
+            "control": "nightSleep",
+            "asleepAt2330": [
+              true,
+              false
+            ],
+            "pass": true
+          },
+          {
+            "control": "sleepFrom",
+            "asleepAt2330": [
+              true,
+              false
+            ],
+            "pass": true
+          },
+          {
+            "control": "sleepTo",
+            "asleepAt2330": [
+              false,
+              true
+            ],
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "gate": 12,
+      "name": "Frame budget: p95 frame time < 20 ms with three instances",
+      "pass": true,
+      "evidence": {
+        "frames": 360,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "during": "cursor moving, play + feed vignettes on all three",
+        "browser": "headless Chromium, 1280×800, DPR 1"
+      }
+    }
+  ],
+  "extra": {
+    "keyboard": {
+      "firstTabStop": "Pip, a dog, feeling content. Tap to pet.",
+      "secondTabStop": "Feed",
+      "focusOutline": "solid",
+      "enterOnFeedRaisedSnacksTo": 75,
+      "pass": true
+    },
+    "smallSize": {
+      "screenshot": "screenshots/small-120px-species.png",
+      "note": "Visual check — dog, cat, goldfish at 120 px wide"
+    }
+  }
+}

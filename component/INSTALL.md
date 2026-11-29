@@ -1,0 +1,89 @@
+# Installing Pip in Framer
+
+`Pip.tsx` is the whole product: one file that imports only `react`, `react-dom`,
+`framer` and `framer-motion`. No image assets, no network calls, no audio.
+
+## 1. Add the code file
+
+1. In your Framer project, open **Assets → Code** and click **+ → New code file**.
+2. Name it `Pip` (Framer adds `.tsx`).
+3. Replace everything in the file with the contents of
+   [`component/Pip.tsx`](./Pip.tsx), byte for byte, and save.
+4. **Pip** now appears under Assets → Code. The file has one default export.
+
+## 2. Put a Pip on a page
+
+### Inline (heroes, 404s, empty states, footers)
+
+1. Drag **Pip** onto the page. 280 × 320 is a good first size. The habitat fills
+   whatever frame you give it, and the pet sits on its ground line.
+2. Pick a **Species**, a **Pet name**, and colours.
+3. With more than one Pip on a site, give each its own **Pet ID**. Pips that
+   share an ID share one memory, which is useful for the same pet on several pages.
+
+### Corner pod
+
+1. Drag **Pip** anywhere on the page and set **Mode = Corner pod**.
+2. On the published site (and in Preview) the pod is fixed in the chosen
+   corner, 16 px from the edges, above page content. It only covers its own box,
+   so everything else on the page stays clickable. In the editor canvas it
+   previews inside the component's box.
+3. **Size** sets the pod width (100 % = 200 px; 60 % = 120 px).
+4. **Visitors can hide pod** shows a small ×. A visitor's choice to hide it is
+   remembered in their browser.
+5. Use one pod per page. Put it in your layout template for site-wide presence.
+
+## 3. Controls
+
+| Control | What it does |
+| --- | --- |
+| Species | Dog, Cat, or Goldfish (the goldfish lives in a bowl). |
+| Pet name | Name plate text and part of the pet's accessible label. Empty hides the plate. |
+| Pet ID | Memory key: `localStorage["pip-pet:<Pet ID>"]`. Default `main`. |
+| Mode | Inline or Corner pod. |
+| Pod corner | Bottom right / Bottom left (pod only). |
+| Visitors can hide pod | Shows the × (pod only). |
+| Size | Inline: pet scale in its habitat (40–160 %). Pod: pod size. |
+| Primary colour | Coat, fur, or scales. |
+| Secondary colour | Dog ears and spot, cat stripes, fish fins and tail. |
+| Habitat background | Habitat colour; ink and buttons switch for dark colours. |
+| Habitat style | Card (framed), Soft (rounded glow), Bare (no frame). |
+| Show meters | Snacks, Play, Rest bars. |
+| Visitor buttons | All / Feed and Play only / None. |
+| Decay speed | Chill ×0.5, Normal ×1, Needy ×2. |
+| Night sleep | On/off. |
+| Sleep from / Sleep to | Night window in the visitor's local time, 24-hour, half-hour steps (default 22–7). |
+| Greeting | Bubble on a visitor's first visit and after 8+ hours away. Empty = none. |
+| Stage | Auto (earned by care) or force Baby / Kid / Grown. |
+
+## 4. How care works (for your own reference)
+
+- Meters run 0–100. First visit: Snacks 70, Play 70, Rest 80.
+- Per hour at Normal, awake: Snacks −4, Play −3, Rest −5. Asleep: Rest +12,
+  Snacks −2, Play −1.5. Decay speed multiplies every rate.
+- Time away decays up to **12 hours** at most; night hours away count as sleep.
+  Nothing decays while the tab is hidden.
+- **Feed** +35 Snacks. **Play** +35 Play and −5 Rest, with a ~5-second game
+  (tap Play again to stop). **Nap** toggles sleep. Tapping the pet squashes it
+  and makes it smile; tapping a sleeping pet wakes it.
+- Asleep when: in the night window (until the visitor interacts), napping, or
+  Rest below 15 (it wakes once Rest is back to 35, or when tapped).
+- Mood, in priority: Asleep → Hungry (Snacks < 30) → Bored (Play < 30) →
+  Thrilled (within 60 s of Feed or Play) → Content.
+- Care points: Feed +2, Play +3, first visit of a new day +1. Feed and Play only
+  earn points when that meter was below 90, so mashing a button doesn't grow
+  the pet. Kid at 25 points, Grown at 90.
+- Saved on every Feed/Play/Nap/tap, every 15 s, and when the tab is hidden or
+  closed. Instances with the same Pet ID on one page stay in sync.
+
+## 5. Behaviour notes
+
+- One animation loop per instance. It pauses while the tab is hidden or the
+  pet is off-screen.
+- Reduced motion (`prefers-reduced-motion`): no wandering, no play vignettes,
+  no hop-in. Blinks, feeding and naps still work, and Play applies its meter
+  change with one gentle bounce.
+- Keyboard: the pet itself is a button (Enter or Space pets it or wakes it), then
+  Feed, Play, Nap. Focus rings are visible.
+- Private browsing or blocked storage: Pip still works for the visit and simply
+  won't remember it.
