@@ -11,7 +11,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPRITES = os.path.join(HERE, "sprites")
 OUT = os.path.join(HERE, "atlas")
-ORDER = ["back", "tail", "primary", "secondary", "fixed", "glass"]
+ORDER = ["back", "tail", "primary", "secondary", "fixed", "tongue", "whiskerL", "whiskerR", "glass"]
 CELL = 512
 QUALITY = 88
 
@@ -59,6 +59,9 @@ def main():
                 }
                 if "tailPivot" in m:
                     pe["tail"] = [r4(v) for v in m["tailPivot"]]
+                for key, out_key in (("tongueRoot", "tongue"), ("whiskerLRoot", "whiskerL"), ("whiskerRRoot", "whiskerR"), ("mouth", "mouth")):
+                    if key in m:
+                        pe[out_key] = [r4(v) for v in m[key]]
                 if "fishCenter" in m:
                     pe["fish"] = [r4(v) for v in m["fishCenter"]]
                     pe["bowl"] = [r4(v / CELL) for v in glass_box] if glass_box else [r4(v) for v in m["bowl"]]

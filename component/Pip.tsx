@@ -253,18 +253,24 @@ const MOOD_ICON: Record<Mood, "snack" | "ball" | "moon" | "heart" | null> = {
 //   primary / secondary – neutral clay, tinted by the colourway (SVG multiply)
 //   fixed               – parts that keep their colour (muzzle, nose, collar…)
 //   tail                – rotated about its pivot for wags
+//   tongue (dog)        – panted (scaled) about its root at the mouth
+//   whiskerL/R (cat)    – twitched about their roots on the muzzle
 //   back / glass        – goldfish bowl behind / in front of the fish
 // Eyes are not in the atlas: they are drawn here so they can track, blink and
 // change shape with mood.
 // ─────────────────────────────────────────────────────────────────────────────
 
-type Layer = "back" | "tail" | "primary" | "secondary" | "fixed" | "glass"
+type Layer = "back" | "tail" | "primary" | "secondary" | "fixed" | "tongue" | "whiskerL" | "whiskerR" | "glass"
 interface PoseMeta {
     cells: Partial<Record<Layer, [number, number]>>
     order: Layer[]
     eyes: { x: number; y: number; r: number }[]
     bbox: [number, number, number, number]
     tail?: [number, number]
+    tongue?: [number, number]
+    whiskerL?: [number, number]
+    whiskerR?: [number, number]
+    mouth?: [number, number]
     fish?: [number, number]
     bowl?: [number, number, number, number]
     waterY?: number
@@ -389,7 +395,11 @@ function PetSprite({ species, stage, pose, uid, mood, happy, size }: { species: 
     const tint = (l: Layer) => (l === "primary" || l === "tail" ? `url(#${uid}-tp)` : l === "secondary" ? `url(#${uid}-ts)` : undefined)
     const layers = pm.order.filter((l) => l !== "back" && l !== "glass")
     return (
-        <g data-h={((pm.bbox[3] - pm.bbox[1]) * C).toFixed(1)}>
+        <g
+            data-h={((pm.bbox[3] - pm.bbox[1]) * C).toFixed(1)}
+            data-mx={pm.mouth ? (pm.mouth[0] * C - ox).toFixed(2) : undefined}
+            data-my={pm.mouth ? (pm.mouth[1] * C - oy).toFixed(2) : undefined}
+        >
             {layers.map((l) => {
                 const cell = pm.cells[l] as [number, number]
                 const body = (
@@ -397,12 +407,16 @@ function PetSprite({ species, stage, pose, uid, mood, happy, size }: { species: 
                         <Cell href={href} meta={meta} at={cell} C={C} filter={tint(l)} />
                     </g>
                 )
-                if (l === "tail" && pm.tail)
+                // Animated layers get a wrapper carrying their pivot (sprite units)
+                const pivot = l === "tail" || l === "tongue" || l === "whiskerL" || l === "whiskerR" ? pm[l] : undefined
+                if (pivot) {
+                    const hook = l === "tail" ? { "data-tail": "" } : l === "tongue" ? { "data-tongue": "" } : { "data-whisker": l === "whiskerL" ? "-1" : "1" }
                     return (
-                        <g key={l} data-tail="" data-ox={(pm.tail[0] * C - ox).toFixed(2)} data-oy={(pm.tail[1] * C - oy).toFixed(2)}>
+                        <g key={l} {...hook} data-ox={(pivot[0] * C - ox).toFixed(2)} data-oy={(pivot[1] * C - oy).toFixed(2)}>
                             {body}
                         </g>
                     )
+                }
                 return body
             })}
             <Eyes eyes={pm.eyes} C={C} ox={ox} oy={oy} mood={mood} happy={happy} />
@@ -807,13 +821,16 @@ export default function Pip(incoming: Partial<PipProps>) {
         let blinkAt = 1.5
         let blinkEnd = 0
         let earAt = 3
+        let whiskerAt = 2
+        let twitchStart = -10
+        let whiskerDir = 1
         const bubbles = Array.from(svg.querySelectorAll<SVGCircleElement>("[data-bubble]"))
         const bubbleState = bubbles.map(() => ({ x: 0, y: -100, r: 2, alive: false }))
         let bubbleAcc = 0
         const zs = Array.from(svg.querySelectorAll<SVGTextElement>("[data-z]"))
 
         const q = (sel: string) => Array.from(svg.querySelectorAll<SVGGraphicsElement>(sel))
-        let hooks = { thought: q("[data-thought]")[0], pos: q("[data-pos]")[0], eyes: q("[data-eye]"), pupils: q("[data-pupil]"), tail: q("[data-tail]")[0], stripe: q("[data-tail-stripe]")[0], ear: q("[data-ear]")[0], plant: q("[data-plant]")[0], props: q("[data-prop]") }
+        let hooks = { thought: q("[data-thought]")[0], pos: q("[data-pos]")[0], eyes: q("[data-eye]"), pupils: q("[data-pupil]"), tail: q("[data-tail]")[0], stripe: q("[data-tail-stripe]")[0], ear: q("[data-ear]")[0], plant: q("[data-plant]")[0], props: q("[data-prop]"), tongue: q("[data-tongue]")[0], whiskers: q("[data-whisker]") }
         let hookVersion = -1
 
         const frame = (ts: number) => {
@@ -827,7 +844,7 @@ export default function Pip(incoming: Partial<PipProps>) {
             const ver = Number(svg.getAttribute("data-version") || 0)
             if (ver !== hookVersion) {
                 hookVersion = ver
-                hooks = { thought: q("[data-thought]")[0], pos: q("[data-pos]")[0], eyes: q("[data-eye]"), pupils: q("[data-pupil]"), tail: q("[data-tail]")[0], stripe: q("[data-tail-stripe]")[0], ear: q("[data-ear]")[0], plant: q("[data-plant]")[0], props: q("[data-prop]") }
+                hooks = { thought: q("[data-thought]")[0], pos: q("[data-pos]")[0], eyes: q("[data-eye]"), pupils: q("[data-pupil]"), tail: q("[data-tail]")[0], stripe: q("[data-tail-stripe]")[0], ear: q("[data-ear]")[0], plant: q("[data-plant]")[0], props: q("[data-prop]"), tongue: q("[data-tongue]")[0], whiskers: q("[data-whisker]") }
             }
             if (ts - rectAt > 400) {
                 rect = svg.getBoundingClientRect()
@@ -987,6 +1004,39 @@ export default function Pip(incoming: Partial<PipProps>) {
                     tail.setAttribute("transform", `rotate(${ang.toFixed(1)} ${ox} ${oy})`)
                 }
             }
+            // ── Dog tongue: pants in and out about its root ─────────────
+            if (hooks.tongue) {
+                const tg = hooks.tongue
+                const rate = asleepNow ? 1.1 : moodNow === "thrilled" || act?.kind === "play" ? 11 : moodNow === "content" ? 5 : moodNow === "hungry" ? 2.2 : 3
+                const depth = asleepNow ? 0.06 : moodNow === "thrilled" || act?.kind === "play" ? 0.32 : 0.18
+                // Hungry dogs keep the tongue a little tucked in; asleep it rests just out
+                const base = asleepNow ? 0.8 : moodNow === "hungry" ? 0.85 : 1.05
+                const k = R ? 1 : base + Math.sin(t * rate) * depth
+                const oy = Number(tg.getAttribute("data-oy"))
+                tg.setAttribute("transform", `translate(0,${oy.toFixed(2)}) scale(1,${k.toFixed(3)}) translate(0,${(-oy).toFixed(2)})`)
+                tg.setAttribute("data-k", k.toFixed(3))
+            }
+
+            // ── Cat whiskers: gentle sway plus a quick twitch now and then
+            if (hooks.whiskers.length) {
+                if (t > whiskerAt) {
+                    twitchStart = t
+                    whiskerAt = t + (moodNow === "thrilled" ? 1.2 : 2.5) + Math.random() * 3.5
+                    whiskerDir = Math.random() < 0.5 ? -1 : 1
+                }
+                // A twitch is a quick double flick lasting ~0.4 s
+                const u = (t - twitchStart) / 0.4
+                const twitch = u >= 0 && u <= 1 ? Math.sin(u * Math.PI * 2) * (1 - u) : 0
+                for (const w of hooks.whiskers) {
+                    const side = Number(w.getAttribute("data-whisker") || 1)
+                    const sway = asleepNow ? Math.sin(t * 0.7) * 1.5 : Math.sin(t * 1.3 + side) * 2.5
+                    const tw = asleepNow ? 0 : twitch * 10 * whiskerDir
+                    // Mirror the two sides: both pairs lift (or drop) together
+                    const ang = R ? 0 : (sway + tw) * side
+                    w.setAttribute("transform", `rotate(${ang.toFixed(2)} ${w.getAttribute("data-ox")} ${w.getAttribute("data-oy")})`)
+                }
+            }
+
             if (hooks.ear) {
                 if (t > earAt) earAt = t + 4 + Math.random() * 5
                 const tw = earAt - t > 4 && P.species === "cat" && !R ? -14 : 0
@@ -1055,7 +1105,13 @@ export default function Pip(incoming: Partial<PipProps>) {
                 if (bubbleAcc >= 1) {
                     bubbleAcc = 0
                     const free = bubbleState.findIndex((b) => !b.alive)
-                    if (free >= 0) bubbleState[free] = { x: pos.x + petH * 0.45 * pos.face, y: pos.y - 2, r: 1.5 + Math.random() * 1.8, alive: true }
+                    if (free >= 0) {
+                        // Bubbles leave the fish's mouth (sprite anchor, flipped with the fish)
+                        const sp = hooks.pos?.querySelector("[data-mx]")
+                        const mx = sp ? Number(sp.getAttribute("data-mx")) : petH * 0.45
+                        const my = sp ? Number(sp.getAttribute("data-my")) : -2
+                        bubbleState[free] = { x: pos.x + mx * pos.face, y: pos.y + my - 1, r: 1.2 + Math.random() * 1.6, alive: true }
+                    }
                 }
                 bubbleState.forEach((b, i) => {
                     if (b.alive) {

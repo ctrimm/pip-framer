@@ -20,8 +20,10 @@ catalog, in the lane of Waymark and Azulitos.
 
 ## The product
 
-- One code component, `component/Pip.tsx`. No image assets — every species is
-  a hand-drawn SVG rig animated in code.
+- One code component, `component/Pip.tsx`. The pets are clay characters
+  rendered in Blender (`art/`), shipped as layered WebP sprite sheets on
+  Framer's CDN and animated in code: live eyes, colourway tinting, tail wags,
+  a panting dog tongue, twitching cat whiskers, and goldfish bubbles.
 - Three meters (Snacks, Play, Rest) decay in real time and persist in the
   visitor's `localStorage`. Nothing is collected or sent anywhere.
 - Feed / Play / Nap interactions, cursor-tracking eyes, moods, night sleep by

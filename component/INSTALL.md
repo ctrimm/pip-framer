@@ -1,7 +1,13 @@
 # Installing Pip in Framer
 
 `Pip.tsx` is the whole product: one file that imports only `react`, `react-dom`,
-`framer` and `framer-motion`. No image assets, no network calls, no audio.
+`framer` and `framer-motion`. No audio, no tracking.
+
+The pets are clay characters rendered in Blender (see `art/`). Their artwork
+is nine small WebP sprite sheets (one per species × stage, ~40–120 KB each)
+served from Framer's own image CDN (`framerusercontent.com`). Nothing to
+upload: the URLs are baked into the file. The only network requests Pip makes
+are for those images, and only for the species and stage on screen.
 
 ## 1. Add the code file
 
@@ -17,7 +23,7 @@
 
 1. Drag **Pip** onto the page. 280 × 320 is a good first size. The habitat fills
    whatever frame you give it, and the pet sits on its ground line.
-2. Pick a **Species**, a **Pet name**, and colours.
+2. Pick a **Species**, a **Pet name**, and a **Colourway**.
 3. With more than one Pip on a site, give each its own **Pet ID**. Pips that
    share an ID share one memory, which is useful for the same pet on several pages.
 
@@ -44,8 +50,11 @@
 | Pod corner | Bottom right / Bottom left (pod only). |
 | Visitors can hide pod | Shows the × (pod only). |
 | Size | Inline: pet scale in its habitat (40–160 %). Pod: pod size. |
-| Primary colour | Coat, fur, or scales. |
-| Secondary colour | Dog ears and spot, cat stripes, fish fins and tail. |
+| Dog colourway | Golden, Cream, Chocolate, Black & tan, Snow, All black, Red, or Custom (dog only). |
+| Cat colourway | Grey, Ginger, Black, Cream, Blue, Lilac, or Custom (cat only). |
+| Fish colourway | Orange, Red & white, Gold, Black moor, Sky, Pearl, or Custom (goldfish only). |
+| Primary colour | Custom colourway only: coat, fur, or scales. |
+| Secondary colour | Custom colourway only: dog ears and spot, cat stripes, fish fins and tail. |
 | Habitat background | Habitat colour; ink and buttons switch for dark colours. |
 | Habitat style | Card (framed), Soft (rounded glow), Bare (no frame). |
 | Show meters | Snacks, Play, Rest bars. |
@@ -78,6 +87,11 @@
 
 ## 5. Behaviour notes
 
+- Each pet is layered clay sprites tinted live for the colourway, with eyes
+  drawn in code so they track the cursor, blink, and change with mood. The dog
+  wags and pants (faster when thrilled, slower when hungry); the cat flicks its
+  tail and twitches its whiskers; the goldfish swims and blows bubbles from its
+  mouth. Dogs and cats lie down to sleep.
 - One animation loop per instance. It pauses while the tab is hidden or the
   pet is off-screen.
 - Reduced motion (`prefers-reduced-motion`): no wandering, no play vignettes,

@@ -143,8 +143,50 @@ const fixture = (pets, at = DAY) => `fixture.html?qa=1&at=${encodeURIComponent(a
             })
     )
     await o.ctx.close()
-    const pass = leftScreen < -0.5 && rightScreen > 0.5 && blinks >= 1 && tap.minScaleY < 0.95 && tap.happy
-    record(2, "Pupils track the cursor; blink cycle runs; tap produces squash + happy face", pass, {
+    // Part-level animation: dog tongue pants, cat whiskers twitch, fish bubbles leave the mouth
+    const o2 = await open(fixture([{ species: "dog", petId: "g2d", greeting: "" }, { species: "cat", petId: "g2c", greeting: "" }, { species: "goldfish", petId: "g2f", greeting: "" }]))
+    const parts = await o2.page.evaluate(
+        () =>
+            new Promise((res) => {
+                const svgs = Array.from(document.querySelectorAll(".pet-slot svg[data-stage]"))
+                const [dog, cat, fish] = svgs
+                const tongueK = new Set()
+                const whiskerAngles = new Set()
+                let maxWhisker = 0
+                const spawns = []
+                const seen = new Set()
+                const t0 = performance.now()
+                const f = () => {
+                    const tg = dog.querySelector("[data-tongue]")
+                    if (tg) tongueK.add(tg.getAttribute("data-k"))
+                    for (const w of cat.querySelectorAll("[data-whisker]")) {
+                        const m = /rotate\(([-\d.]+)/.exec(w.getAttribute("transform") || "")
+                        if (m) {
+                            whiskerAngles.add(m[1])
+                            maxWhisker = Math.max(maxWhisker, Math.abs(parseFloat(m[1])))
+                        }
+                    }
+                    const sp = fish.querySelector("[data-mx]")
+                    const pos = window.__pip[2].pos()
+                    fish.querySelectorAll("[data-bubble]").forEach((b, i) => {
+                        const alive = b.getAttribute("opacity") !== "0"
+                        if (alive && !seen.has(i)) {
+                            seen.add(i)
+                            const mx = pos.x + Number(sp.getAttribute("data-mx")) * pos.face
+                            const my = pos.y + Number(sp.getAttribute("data-my"))
+                            spawns.push(Math.hypot(Number(b.getAttribute("cx")) - mx, Number(b.getAttribute("cy")) - my))
+                        } else if (!alive) seen.delete(i)
+                    })
+                    performance.now() - t0 < 7000 ? requestAnimationFrame(f) : res({ tongueValues: tongueK.size, whiskerValues: whiskerAngles.size, maxWhisker, bubbleSpawnDistances: spawns.map((d) => +d.toFixed(1)), mouthAnchor: !!sp })
+                }
+                f()
+            })
+    )
+    await o2.ctx.close()
+    const partsPass = parts.tongueValues > 10 && parts.whiskerValues > 10 && parts.maxWhisker > 4 && parts.mouthAnchor && parts.bubbleSpawnDistances.length >= 1 && parts.bubbleSpawnDistances.every((d) => d < 6)
+    const pass = leftScreen < -0.5 && rightScreen > 0.5 && blinks >= 1 && tap.minScaleY < 0.95 && tap.happy && partsPass
+    record(2, "Pupils track the cursor; blink cycle runs; tap produces squash + happy face; tongue pants, whiskers twitch, bubbles leave the fish's mouth", pass, {
+        parts,
         pupilOffsetCursorLeft: +leftScreen.toFixed(2),
         pupilOffsetCursorRight: +rightScreen.toFixed(2),
         pupilTravelClampUnits: 1.5,

@@ -15,7 +15,8 @@ say-so — the published preview is the evidence.
 **Component (AGENT_INSTRUCTIONS §3, §5)**
 
 - 🔲 `component/Pip.tsx` in repo = the shipped component, byte-for-byte;
-  dependencies only `framer` / `framer-motion`; no network calls, no
+  dependencies only `framer` / `framer-motion`; the only network requests
+  are the sprite sheets on `framerusercontent.com` (DECISION_LOG D14); no
   tracking, no audio.
 - 🔲 Harness QA: all 12 gates in `harness/qa-results.json` pass (species ×
   stages, cursor tracking, feed/play/nap effects, decay math, persistence

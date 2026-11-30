@@ -7,9 +7,13 @@ transparent PNG layers that stack back into the full character:
   secondary  – ears / spot / stripes / fins in neutral clay; tinted too
   fixed      – parts that keep their colour (muzzle, nose, collar, blush …)
   tail       – the tail alone, so the component can wag it around a pivot
+  tongue     – (dog) the tongue alone, panted around its root
+  whiskerL/R – (cat) each whisker pair, twitched around its root
   (goldfish) back – gravel and plant;  glass – the bowl glass, drawn on top
 
-Every layer is rendered with all other objects set to holdout, so each pixel
+Every layer is rendered with all other objects set to holdout (animated
+parts — tail, tongue, whiskers — are hidden instead of held out for the
+layers behind them), so each pixel
 belongs to exactly one layer and the stack reproduces the full render.
 Eyes are not rendered: their centres and radii are projected to 2D and saved
 in anchors.json so the component can draw live eyes (tracking, blinks).
@@ -28,6 +32,9 @@ from mathutils import Vector
 import build_characters as bc
 
 NEUTRAL = "#F3EFEA"
+# Layers the component moves at runtime. They are hidden (not held out) when the
+# layers behind them render, so a wag / pant / twitch never uncovers a hole.
+ANIMATED = {"tail", "tongue", "whiskerL", "whiskerR"}
 
 PRIMARY_MATS = {"fur", "scales"}
 SECONDARY_MATS = {"patch", "stripe", "fin"}
@@ -46,6 +53,12 @@ def classify(obj, species):
             return "back"
     if n == "tail":
         return "tail"
+    if n == "tongue":
+        return "tongue"
+    if n.startswith("wh-"):
+        return "whiskerL"
+    if n.startswith("wh"):
+        return "whiskerR"
     mats = {m.name.split(".")[0] for m in getattr(obj.data, "materials", []) if m}
     if mats & PRIMARY_MATS:
         return "primary"
@@ -112,9 +125,22 @@ def render_species(species, stage, out, size, samples, pose="awake"):
         if tail:
             pivot = tail.matrix_world @ tail.data.splines[0].bezier_points[0].co
             anchors["tailPivot"] = project(cam, scene, pivot)
+        tongue = bpy.data.objects.get("tongue")
+        if tongue and not tongue.hide_get():
+            # Tongue root: top centre of the tongue (where it leaves the mouth)
+            pts = [tongue.matrix_world @ Vector(c) for c in tongue.bound_box]
+            top = Vector((sum(p.x for p in pts) / 8, sum(p.y for p in pts) / 8, max(p.z for p in pts)))
+            anchors["tongueRoot"] = project(cam, scene, top)
+        for side, prefix in (("whiskerL", "wh-"), ("whiskerR", "wh1")):
+            roots = [o.matrix_world @ o.data.splines[0].bezier_points[0].co for o in bpy.data.objects if o.name.startswith(prefix) and o.type == "CURVE"]
+            if roots:
+                anchors[side + "Root"] = project(cam, scene, sum(roots, Vector()) / len(roots))
     else:
         fishobj = bpy.data.objects["fish"]
         anchors["fishCenter"] = project(cam, scene, fishobj.matrix_world.translation)
+        fm = bpy.data.objects.get("fmouth")
+        if fm:
+            anchors["mouth"] = project(cam, scene, fm.matrix_world @ fm.data.splines[0].bezier_points[1].co)
         bowl = bpy.data.objects["bowl"]
         bp = [project(cam, scene, bowl.matrix_world @ Vector(c)) for c in bowl.bound_box]
         anchors["bowl"] = [min(p[0] for p in bp), min(p[1] for p in bp), max(p[0] for p in bp), max(p[1] for p in bp)]
@@ -143,7 +169,7 @@ def render_species(species, stage, out, size, samples, pose="awake"):
                 o.is_holdout = False
             else:
                 # Glass never occludes the fish or habitat (it is drawn on top)
-                o.hide_render = cls in ("eye", "skip", "glass")
+                o.hide_render = cls in ("eye", "skip", "glass") or (name not in ANIMATED and cls in ANIMATED)
                 o.is_holdout = o not in members
         fn = f"{stage}-{pose}-{name}.png"
         scene.render.filepath = os.path.join(out, fn)
