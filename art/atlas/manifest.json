@@ -1,0 +1,998 @@
+{
+ "cell": 512,
+ "species": {
+  "dog": {
+   "baby": {
+    "file": "dog-baby.webp",
+    "cols": 5,
+    "rows": 2,
+    "poses": {
+     "awake": {
+      "cells": {
+       "tail": [
+        0,
+        0
+       ],
+       "primary": [
+        1,
+        0
+       ],
+       "secondary": [
+        2,
+        0
+       ],
+       "fixed": [
+        3,
+        0
+       ],
+       "tongue": [
+        4,
+        0
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "tongue"
+      ],
+      "eyes": [
+       {
+        "x": 0.4025,
+        "y": 0.3873,
+        "r": 0.0502
+       },
+       {
+        "x": 0.5979,
+        "y": 0.3873,
+        "r": 0.0502
+       }
+      ],
+      "bbox": [
+       0.2383,
+       0.1758,
+       0.7617,
+       0.8789
+      ],
+      "tail": [
+       0.4998,
+       0.5389
+      ],
+      "tongue": [
+       0.5003,
+       0.5185
+      ]
+     },
+     "sleep": {
+      "cells": {
+       "tail": [
+        0,
+        1
+       ],
+       "primary": [
+        1,
+        1
+       ],
+       "secondary": [
+        2,
+        1
+       ],
+       "fixed": [
+        3,
+        1
+       ],
+       "tongue": [
+        4,
+        1
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "tongue"
+      ],
+      "eyes": [
+       {
+        "x": 0.3993,
+        "y": 0.4754,
+        "r": 0.0463
+       },
+       {
+        "x": 0.6012,
+        "y": 0.4754,
+        "r": 0.0463
+       }
+      ],
+      "bbox": [
+       0.2305,
+       0.2754,
+       0.7695,
+       0.8398
+      ],
+      "tail": [
+       0.4998,
+       0.5828
+      ],
+      "tongue": [
+       0.5003,
+       0.5968
+      ]
+     }
+    },
+    "bytes": 34986
+   },
+   "kid": {
+    "file": "dog-kid.webp",
+    "cols": 5,
+    "rows": 2,
+    "poses": {
+     "awake": {
+      "cells": {
+       "tail": [
+        0,
+        0
+       ],
+       "primary": [
+        1,
+        0
+       ],
+       "secondary": [
+        2,
+        0
+       ],
+       "fixed": [
+        3,
+        0
+       ],
+       "tongue": [
+        4,
+        0
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "tongue"
+      ],
+      "eyes": [
+       {
+        "x": 0.4025,
+        "y": 0.3873,
+        "r": 0.0502
+       },
+       {
+        "x": 0.5979,
+        "y": 0.3873,
+        "r": 0.0502
+       }
+      ],
+      "bbox": [
+       0.2383,
+       0.1758,
+       0.7617,
+       0.8789
+      ],
+      "tail": [
+       0.4998,
+       0.5389
+      ],
+      "tongue": [
+       0.5003,
+       0.5185
+      ]
+     },
+     "sleep": {
+      "cells": {
+       "tail": [
+        0,
+        1
+       ],
+       "primary": [
+        1,
+        1
+       ],
+       "secondary": [
+        2,
+        1
+       ],
+       "fixed": [
+        3,
+        1
+       ],
+       "tongue": [
+        4,
+        1
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "tongue"
+      ],
+      "eyes": [
+       {
+        "x": 0.3993,
+        "y": 0.4754,
+        "r": 0.0463
+       },
+       {
+        "x": 0.6012,
+        "y": 0.4754,
+        "r": 0.0463
+       }
+      ],
+      "bbox": [
+       0.2305,
+       0.2754,
+       0.7695,
+       0.8398
+      ],
+      "tail": [
+       0.4998,
+       0.5828
+      ],
+      "tongue": [
+       0.5003,
+       0.5968
+      ]
+     }
+    },
+    "bytes": 43614
+   },
+   "grown": {
+    "file": "dog-grown.webp",
+    "cols": 5,
+    "rows": 2,
+    "poses": {
+     "awake": {
+      "cells": {
+       "tail": [
+        0,
+        0
+       ],
+       "primary": [
+        1,
+        0
+       ],
+       "secondary": [
+        2,
+        0
+       ],
+       "fixed": [
+        3,
+        0
+       ],
+       "tongue": [
+        4,
+        0
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "tongue"
+      ],
+      "eyes": [
+       {
+        "x": 0.4025,
+        "y": 0.3873,
+        "r": 0.0502
+       },
+       {
+        "x": 0.5979,
+        "y": 0.3873,
+        "r": 0.0502
+       }
+      ],
+      "bbox": [
+       0.2383,
+       0.1758,
+       0.7617,
+       0.8789
+      ],
+      "tail": [
+       0.4998,
+       0.5389
+      ],
+      "tongue": [
+       0.5003,
+       0.5185
+      ]
+     },
+     "sleep": {
+      "cells": {
+       "tail": [
+        0,
+        1
+       ],
+       "primary": [
+        1,
+        1
+       ],
+       "secondary": [
+        2,
+        1
+       ],
+       "fixed": [
+        3,
+        1
+       ],
+       "tongue": [
+        4,
+        1
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "tongue"
+      ],
+      "eyes": [
+       {
+        "x": 0.3993,
+        "y": 0.4754,
+        "r": 0.0463
+       },
+       {
+        "x": 0.6012,
+        "y": 0.4754,
+        "r": 0.0463
+       }
+      ],
+      "bbox": [
+       0.2305,
+       0.2754,
+       0.7695,
+       0.8398
+      ],
+      "tail": [
+       0.4998,
+       0.5828
+      ],
+      "tongue": [
+       0.5003,
+       0.5968
+      ]
+     }
+    },
+    "bytes": 43600
+   }
+  },
+  "cat": {
+   "baby": {
+    "file": "cat-baby.webp",
+    "cols": 6,
+    "rows": 2,
+    "poses": {
+     "awake": {
+      "cells": {
+       "tail": [
+        0,
+        0
+       ],
+       "primary": [
+        1,
+        0
+       ],
+       "secondary": [
+        2,
+        0
+       ],
+       "fixed": [
+        3,
+        0
+       ],
+       "whiskerL": [
+        4,
+        0
+       ],
+       "whiskerR": [
+        5,
+        0
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "whiskerL",
+       "whiskerR"
+      ],
+      "eyes": [
+       {
+        "x": 0.4039,
+        "y": 0.4049,
+        "r": 0.0495
+       },
+       {
+        "x": 0.5964,
+        "y": 0.4049,
+        "r": 0.0495
+       }
+      ],
+      "bbox": [
+       0.2285,
+       0.0703,
+       0.8105,
+       0.8691
+      ],
+      "tail": [
+       0.5915,
+       0.6928
+      ],
+      "whiskerL": [
+       0.4367,
+       0.4848
+      ],
+      "whiskerR": [
+       0.5638,
+       0.4847
+      ]
+     },
+     "sleep": {
+      "cells": {
+       "tail": [
+        0,
+        1
+       ],
+       "primary": [
+        1,
+        1
+       ],
+       "secondary": [
+        2,
+        1
+       ],
+       "fixed": [
+        3,
+        1
+       ],
+       "whiskerL": [
+        4,
+        1
+       ],
+       "whiskerR": [
+        5,
+        1
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "whiskerL",
+       "whiskerR"
+      ],
+      "eyes": [
+       {
+        "x": 0.4007,
+        "y": 0.4892,
+        "r": 0.0456
+       },
+       {
+        "x": 0.5997,
+        "y": 0.4891,
+        "r": 0.0456
+       }
+      ],
+      "bbox": [
+       0.2188,
+       0.1836,
+       0.8203,
+       0.8418
+      ],
+      "tail": [
+       0.5945,
+       0.7219
+      ],
+      "whiskerL": [
+       0.4345,
+       0.5642
+      ],
+      "whiskerR": [
+       0.5661,
+       0.5642
+      ]
+     }
+    },
+    "bytes": 50970
+   },
+   "kid": {
+    "file": "cat-kid.webp",
+    "cols": 6,
+    "rows": 2,
+    "poses": {
+     "awake": {
+      "cells": {
+       "tail": [
+        0,
+        0
+       ],
+       "primary": [
+        1,
+        0
+       ],
+       "secondary": [
+        2,
+        0
+       ],
+       "fixed": [
+        3,
+        0
+       ],
+       "whiskerL": [
+        4,
+        0
+       ],
+       "whiskerR": [
+        5,
+        0
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "whiskerL",
+       "whiskerR"
+      ],
+      "eyes": [
+       {
+        "x": 0.4039,
+        "y": 0.4049,
+        "r": 0.0495
+       },
+       {
+        "x": 0.5964,
+        "y": 0.4049,
+        "r": 0.0495
+       }
+      ],
+      "bbox": [
+       0.2285,
+       0.1562,
+       0.8105,
+       0.8691
+      ],
+      "tail": [
+       0.5915,
+       0.6928
+      ],
+      "whiskerL": [
+       0.4367,
+       0.4848
+      ],
+      "whiskerR": [
+       0.5638,
+       0.4847
+      ]
+     },
+     "sleep": {
+      "cells": {
+       "tail": [
+        0,
+        1
+       ],
+       "primary": [
+        1,
+        1
+       ],
+       "secondary": [
+        2,
+        1
+       ],
+       "fixed": [
+        3,
+        1
+       ],
+       "whiskerL": [
+        4,
+        1
+       ],
+       "whiskerR": [
+        5,
+        1
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "whiskerL",
+       "whiskerR"
+      ],
+      "eyes": [
+       {
+        "x": 0.4007,
+        "y": 0.4892,
+        "r": 0.0456
+       },
+       {
+        "x": 0.5997,
+        "y": 0.4891,
+        "r": 0.0456
+       }
+      ],
+      "bbox": [
+       0.2188,
+       0.2598,
+       0.8203,
+       0.8418
+      ],
+      "tail": [
+       0.5945,
+       0.7219
+      ],
+      "whiskerL": [
+       0.4345,
+       0.5642
+      ],
+      "whiskerR": [
+       0.5661,
+       0.5642
+      ]
+     }
+    },
+    "bytes": 46914
+   },
+   "grown": {
+    "file": "cat-grown.webp",
+    "cols": 6,
+    "rows": 2,
+    "poses": {
+     "awake": {
+      "cells": {
+       "tail": [
+        0,
+        0
+       ],
+       "primary": [
+        1,
+        0
+       ],
+       "secondary": [
+        2,
+        0
+       ],
+       "fixed": [
+        3,
+        0
+       ],
+       "whiskerL": [
+        4,
+        0
+       ],
+       "whiskerR": [
+        5,
+        0
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "whiskerL",
+       "whiskerR"
+      ],
+      "eyes": [
+       {
+        "x": 0.4039,
+        "y": 0.4049,
+        "r": 0.0495
+       },
+       {
+        "x": 0.5964,
+        "y": 0.4049,
+        "r": 0.0495
+       }
+      ],
+      "bbox": [
+       0.2285,
+       0.1562,
+       0.8105,
+       0.8691
+      ],
+      "tail": [
+       0.5915,
+       0.6928
+      ],
+      "whiskerL": [
+       0.4367,
+       0.4848
+      ],
+      "whiskerR": [
+       0.5638,
+       0.4847
+      ]
+     },
+     "sleep": {
+      "cells": {
+       "tail": [
+        0,
+        1
+       ],
+       "primary": [
+        1,
+        1
+       ],
+       "secondary": [
+        2,
+        1
+       ],
+       "fixed": [
+        3,
+        1
+       ],
+       "whiskerL": [
+        4,
+        1
+       ],
+       "whiskerR": [
+        5,
+        1
+       ]
+      },
+      "order": [
+       "tail",
+       "primary",
+       "secondary",
+       "fixed",
+       "whiskerL",
+       "whiskerR"
+      ],
+      "eyes": [
+       {
+        "x": 0.4007,
+        "y": 0.4892,
+        "r": 0.0456
+       },
+       {
+        "x": 0.5997,
+        "y": 0.4891,
+        "r": 0.0456
+       }
+      ],
+      "bbox": [
+       0.2188,
+       0.2598,
+       0.8203,
+       0.8418
+      ],
+      "tail": [
+       0.5945,
+       0.7219
+      ],
+      "whiskerL": [
+       0.4345,
+       0.5642
+      ],
+      "whiskerR": [
+       0.5661,
+       0.5642
+      ]
+     }
+    },
+    "bytes": 47224
+   }
+  },
+  "goldfish": {
+   "baby": {
+    "file": "goldfish-baby.webp",
+    "cols": 5,
+    "rows": 1,
+    "poses": {
+     "awake": {
+      "cells": {
+       "back": [
+        0,
+        0
+       ],
+       "primary": [
+        1,
+        0
+       ],
+       "secondary": [
+        2,
+        0
+       ],
+       "fixed": [
+        3,
+        0
+       ],
+       "glass": [
+        4,
+        0
+       ]
+      },
+      "order": [
+       "back",
+       "primary",
+       "secondary",
+       "fixed",
+       "glass"
+      ],
+      "eyes": [
+       {
+        "x": 0.5792,
+        "y": 0.5099,
+        "r": 0.0309
+       }
+      ],
+      "bbox": [
+       0.3398,
+       0.373,
+       0.6523,
+       0.6094
+      ],
+      "mouth": [
+       0.6474,
+       0.5373
+      ],
+      "fish": [
+       0.5307,
+       0.5105
+      ],
+      "bowl": [
+       0.1074,
+       0.1543,
+       0.8926,
+       0.8438
+      ],
+      "waterY": 0.2991
+     }
+    },
+    "bytes": 100814
+   },
+   "kid": {
+    "file": "goldfish-kid.webp",
+    "cols": 5,
+    "rows": 1,
+    "poses": {
+     "awake": {
+      "cells": {
+       "back": [
+        0,
+        0
+       ],
+       "primary": [
+        1,
+        0
+       ],
+       "secondary": [
+        2,
+        0
+       ],
+       "fixed": [
+        3,
+        0
+       ],
+       "glass": [
+        4,
+        0
+       ]
+      },
+      "order": [
+       "back",
+       "primary",
+       "secondary",
+       "fixed",
+       "glass"
+      ],
+      "eyes": [
+       {
+        "x": 0.5963,
+        "y": 0.5097,
+        "r": 0.0418
+       }
+      ],
+      "bbox": [
+       0.2793,
+       0.3281,
+       0.6934,
+       0.6426
+      ],
+      "mouth": [
+       0.6873,
+       0.5464
+      ],
+      "fish": [
+       0.5307,
+       0.5105
+      ],
+      "bowl": [
+       0.1074,
+       0.1543,
+       0.8926,
+       0.8438
+      ],
+      "waterY": 0.2991
+     }
+    },
+    "bytes": 102696
+   },
+   "grown": {
+    "file": "goldfish-grown.webp",
+    "cols": 5,
+    "rows": 1,
+    "poses": {
+     "awake": {
+      "cells": {
+       "back": [
+        0,
+        0
+       ],
+       "primary": [
+        1,
+        0
+       ],
+       "secondary": [
+        2,
+        0
+       ],
+       "fixed": [
+        3,
+        0
+       ],
+       "glass": [
+        4,
+        0
+       ]
+      },
+      "order": [
+       "back",
+       "primary",
+       "secondary",
+       "fixed",
+       "glass"
+      ],
+      "eyes": [
+       {
+        "x": 0.614,
+        "y": 0.5095,
+        "r": 0.053
+       }
+      ],
+      "bbox": [
+       0.1777,
+       0.2812,
+       0.7363,
+       0.6758
+      ],
+      "mouth": [
+       0.7277,
+       0.5557
+      ],
+      "fish": [
+       0.5307,
+       0.5105
+      ],
+      "bowl": [
+       0.1074,
+       0.1543,
+       0.8926,
+       0.8438
+      ],
+      "waterY": 0.2991
+     }
+    },
+    "bytes": 103958
+   }
+  }
+ }
+}

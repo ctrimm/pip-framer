@@ -1,0 +1,197 @@
+{
+  "ranAt": "2026-11-30T01:19:22.315Z",
+  "results": [
+    {
+      "rt": "PREVIEW",
+      "species": "dog",
+      "mode": "inline",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 9269
+    },
+    {
+      "rt": "PREVIEW",
+      "species": "dog",
+      "mode": "inline",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 9277
+    },
+    {
+      "rt": "PREVIEW",
+      "species": "dog",
+      "mode": "pod",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 42
+    },
+    {
+      "rt": "PREVIEW",
+      "species": "dog",
+      "mode": "pod",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 42
+    },
+    {
+      "rt": "PREVIEW",
+      "species": "cat",
+      "mode": "inline",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 9562
+    },
+    {
+      "rt": "PREVIEW",
+      "species": "cat",
+      "mode": "inline",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 9570
+    },
+    {
+      "rt": "PREVIEW",
+      "species": "cat",
+      "mode": "pod",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 42
+    },
+    {
+      "rt": "PREVIEW",
+      "species": "cat",
+      "mode": "pod",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 42
+    },
+    {
+      "rt": "PREVIEW",
+      "species": "goldfish",
+      "mode": "inline",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 10033
+    },
+    {
+      "rt": "PREVIEW",
+      "species": "goldfish",
+      "mode": "inline",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 10138
+    },
+    {
+      "rt": "PREVIEW",
+      "species": "goldfish",
+      "mode": "pod",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 42
+    },
+    {
+      "rt": "PREVIEW",
+      "species": "goldfish",
+      "mode": "pod",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 42
+    },
+    {
+      "rt": "CANVAS",
+      "species": "dog",
+      "mode": "inline",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 9335
+    },
+    {
+      "rt": "CANVAS",
+      "species": "dog",
+      "mode": "inline",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 9324
+    },
+    {
+      "rt": "CANVAS",
+      "species": "dog",
+      "mode": "pod",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 9335
+    },
+    {
+      "rt": "CANVAS",
+      "species": "dog",
+      "mode": "pod",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 9324
+    },
+    {
+      "rt": "CANVAS",
+      "species": "cat",
+      "mode": "inline",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 9609
+    },
+    {
+      "rt": "CANVAS",
+      "species": "cat",
+      "mode": "inline",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 9594
+    },
+    {
+      "rt": "CANVAS",
+      "species": "cat",
+      "mode": "pod",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 9609
+    },
+    {
+      "rt": "CANVAS",
+      "species": "cat",
+      "mode": "pod",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 9594
+    },
+    {
+      "rt": "CANVAS",
+      "species": "goldfish",
+      "mode": "inline",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 9878
+    },
+    {
+      "rt": "CANVAS",
+      "species": "goldfish",
+      "mode": "inline",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 9996
+    },
+    {
+      "rt": "CANVAS",
+      "species": "goldfish",
+      "mode": "pod",
+      "stage": "auto",
+      "ok": true,
+      "bytes": 9878
+    },
+    {
+      "rt": "CANVAS",
+      "species": "goldfish",
+      "mode": "pod",
+      "stage": "grown",
+      "ok": true,
+      "bytes": 9996
+    }
+  ]
+}

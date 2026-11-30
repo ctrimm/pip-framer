@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pip harness — fixture</title>
+<script>
+  // QA flags: ?qa=1 enables the hook; ?at=2026-11-29T23:30:00 starts the injected clock there.
+  (function () {
+    var q = new URLSearchParams(location.search)
+    // Sprite atlases: local copies unless ?cdn=1
+    if (!q.get("cdn")) window.__PIP_ASSET_BASE__ = "./atlas/"
+    if (!q.get("qa")) return
+    var at = q.get("at")
+    var base = at ? new Date(at).getTime() : Date.now()
+    var t0 = performance.now()
+    window.__PIP_QA__ = { offset: 0, now: function () { return base + (performance.now() - t0) + this.offset } }
+  })()
+</script>
+</head>
+<body style="margin:0"><div id="root"></div><script src="./fixture.js"></script></body>
+</html>

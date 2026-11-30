@@ -47,3 +47,35 @@ contradicts it; never let an unevidenced call harden into lore.
 - **D11 — Name "Pip" is a working name (2026-11-29).** Chosen by Cory in the
   brainstorm. Formal Marketplace collision check is a submission gate, not an
   assumption. Fallbacks if taken: Pocket Pal, Tagalong, Doot.
+- **D12 — Clay sprites rendered in Blender, reversing D3 (Cory, 2026-11-30).**
+  The SVG rigs read as flat. Cory picked style B · Clay with big eyes from
+  rendered pick sheets. Characters are built procedurally in `art/` (Blender,
+  Cycles) and rendered as layered sprites: tintable primary/secondary layers,
+  fixed-colour parts, and separate layers for every part that moves (tail,
+  dog tongue, cat whiskers). Animated parts are hidden — not held out — when
+  the layers behind them render, so a wag, pant or twitch never uncovers a
+  hole. Eyes are not rendered: their positions are projected to 2D and drawn
+  in code so they still track, blink and change with mood. Dogs and cats get a
+  lying-down sleep pose.
+- **D13 — Colourways, not free colour pickers (Cory, 2026-11-30).** Each
+  species has a curated colourway control (dog 7 incl. All black; cat 6;
+  goldfish 6) plus Custom, which unlocks the Primary/Secondary pickers.
+  Tinting is an SVG multiply filter over neutral clay, so one atlas serves
+  every colourway.
+- **D14 — Artwork on Framer's CDN (Cory, 2026-11-30).** Sprite sheets are
+  WebP atlases (one per species × stage) uploaded to `framerusercontent.com`
+  and referenced by URL from the component. Keeps `Pip.tsx` a single pasteable
+  file without multi-MB inlined images. Trade-off: Pip now makes image
+  requests to Framer's CDN; the listing's "no network calls" became "no
+  tracking". Only the atlas for the species and stage on screen is loaded.
+- **D15 — Part animation follows mood (2026-11-30).** The dog pants (fast
+  after play or when thrilled, slow and tucked in when hungry, barely while
+  asleep); the cat's whiskers sway and do a quick double twitch every few
+  seconds; goldfish bubbles leave from the mouth anchor and flip with the
+  fish. All of it is still under reduced motion.
+- **D16 — "Grows up" toggle and tap tricks (Cory, 2026-11-30).** Owners can
+  switch growth off (Auto then stays Baby; an explicit Stage still wins), so a
+  brand mascot can keep one look. Tapping the pet now does a species trick
+  plus floating hearts (On tap: Trick + hearts / Hearts / Squash only). Tricks
+  are cosmetic: no meter or care-point change, so tapping can't be farmed.
+  Under reduced motion only the squash and a fade of hearts remain.
