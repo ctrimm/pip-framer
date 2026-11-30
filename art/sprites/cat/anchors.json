@@ -1,6 +1,76 @@
 {
- "grown": {
-  "size": 400,
+ "baby-awake": {
+  "size": 512,
+  "eyes": [
+   {
+    "name": "eye-1",
+    "x": 0.4039270281791687,
+    "y": 0.4049287438392639,
+    "r": 0.04946869611740112,
+    "facing": 0.4895969834178686
+   },
+   {
+    "name": "eye1",
+    "x": 0.5964468121528625,
+    "y": 0.4048888683319092,
+    "r": 0.0494639128446579,
+    "facing": 0.4891425669193268
+   }
+  ],
+  "tailPivot": [
+   0.59148108959198,
+   0.6928344964981079
+  ],
+  "bbox": [
+   0.20153294503688812,
+   0.01751798391342163,
+   0.830823540687561,
+   0.8853298872709274
+  ],
+  "layers": {
+   "primary": "baby-awake-primary.png",
+   "fixed": "baby-awake-fixed.png",
+   "secondary": "baby-awake-secondary.png",
+   "tail": "baby-awake-tail.png"
+  }
+ },
+ "baby-sleep": {
+  "size": 512,
+  "eyes": [
+   {
+    "name": "eye-1",
+    "x": 0.4007245600223541,
+    "y": 0.48919951915740967,
+    "r": 0.04564078152179718,
+    "facing": 0.5588005967438221
+   },
+   {
+    "name": "eye1",
+    "x": 0.5996614098548889,
+    "y": 0.489149808883667,
+    "r": 0.04563622176647186,
+    "facing": 0.558287225663662
+   }
+  ],
+  "tailPivot": [
+   0.594470202922821,
+   0.7219007313251495
+  ],
+  "bbox": [
+   0.19306088984012604,
+   0.1434367299079895,
+   0.841571569442749,
+   0.9082361310720444
+  ],
+  "layers": {
+   "primary": "baby-sleep-primary.png",
+   "fixed": "baby-sleep-fixed.png",
+   "secondary": "baby-sleep-secondary.png",
+   "tail": "baby-sleep-tail.png"
+  }
+ },
+ "kid-awake": {
+  "size": 512,
   "eyes": [
    {
     "name": "eye-1",
@@ -28,10 +98,115 @@
    0.8853298872709274
   ],
   "layers": {
-   "primary": "grown-primary.png",
-   "fixed": "grown-fixed.png",
-   "secondary": "grown-secondary.png",
-   "tail": "grown-tail.png"
+   "primary": "kid-awake-primary.png",
+   "fixed": "kid-awake-fixed.png",
+   "secondary": "kid-awake-secondary.png",
+   "tail": "kid-awake-tail.png"
+  }
+ },
+ "kid-sleep": {
+  "size": 512,
+  "eyes": [
+   {
+    "name": "eye-1",
+    "x": 0.4007245600223541,
+    "y": 0.48919951915740967,
+    "r": 0.04564078152179718,
+    "facing": 0.5588005967438221
+   },
+   {
+    "name": "eye1",
+    "x": 0.5996614098548889,
+    "y": 0.489149808883667,
+    "r": 0.04563622176647186,
+    "facing": 0.558287225663662
+   }
+  ],
+  "tailPivot": [
+   0.594470202922821,
+   0.7219007313251495
+  ],
+  "bbox": [
+   0.21356162428855896,
+   0.23381304740905762,
+   0.841571569442749,
+   0.9082361310720444
+  ],
+  "layers": {
+   "primary": "kid-sleep-primary.png",
+   "fixed": "kid-sleep-fixed.png",
+   "secondary": "kid-sleep-secondary.png",
+   "tail": "kid-sleep-tail.png"
+  }
+ },
+ "grown-awake": {
+  "size": 512,
+  "eyes": [
+   {
+    "name": "eye-1",
+    "x": 0.4039270281791687,
+    "y": 0.4049287438392639,
+    "r": 0.04946869611740112,
+    "facing": 0.4895969834178686
+   },
+   {
+    "name": "eye1",
+    "x": 0.5964468121528625,
+    "y": 0.4048888683319092,
+    "r": 0.0494639128446579,
+    "facing": 0.4891425669193268
+   }
+  ],
+  "tailPivot": [
+   0.59148108959198,
+   0.6928344964981079
+  ],
+  "bbox": [
+   0.22317008674144745,
+   0.12230086326599121,
+   0.830823540687561,
+   0.8853298872709274
+  ],
+  "layers": {
+   "primary": "grown-awake-primary.png",
+   "fixed": "grown-awake-fixed.png",
+   "secondary": "grown-awake-secondary.png",
+   "tail": "grown-awake-tail.png"
+  }
+ },
+ "grown-sleep": {
+  "size": 512,
+  "eyes": [
+   {
+    "name": "eye-1",
+    "x": 0.4007245600223541,
+    "y": 0.48919951915740967,
+    "r": 0.04564078152179718,
+    "facing": 0.5588005967438221
+   },
+   {
+    "name": "eye1",
+    "x": 0.5996614098548889,
+    "y": 0.489149808883667,
+    "r": 0.04563622176647186,
+    "facing": 0.558287225663662
+   }
+  ],
+  "tailPivot": [
+   0.594470202922821,
+   0.7219007313251495
+  ],
+  "bbox": [
+   0.21356162428855896,
+   0.23381304740905762,
+   0.841571569442749,
+   0.9082361310720444
+  ],
+  "layers": {
+   "primary": "grown-sleep-primary.png",
+   "fixed": "grown-sleep-fixed.png",
+   "secondary": "grown-sleep-secondary.png",
+   "tail": "grown-sleep-tail.png"
   }
  }
 }

@@ -59,7 +59,7 @@ def project(cam, scene, world_co):
     return (v.x, 1.0 - v.y)  # 0..1, origin top-left
 
 
-def render_species(species, stage, out, size, samples):
+def render_species(species, stage, out, size, samples, pose="awake"):
     bc.reset()
     style = dict(bc.STYLES["clay"])
     bc.TWEAK["eye"] = bc.VARIANTS["bigeyes"]["eye"]
@@ -70,6 +70,14 @@ def render_species(species, stage, out, size, samples):
         # Profile view for the sprite: the component flips it to swim both ways
         fish = bpy.data.objects["fish"]
         fish.rotation_euler = (0, 0, math.radians(-22))
+    if pose == "sleep" and species != "goldfish":
+        # Lying down: legs tucked away, body settles onto the ground
+        for o in list(bpy.data.objects):
+            if o.name.startswith(("leg", "paw", "haunch")):
+                o.hide_render = True
+                o.hide_set(True)
+        root.location.z -= 0.12
+        root.scale = (1.04, 1.04, 0.9)
     bc.stage_scene(style, species, size, samples, True)
     scene = bpy.context.scene
     cam = scene.camera
@@ -80,7 +88,7 @@ def render_species(species, stage, out, size, samples):
         if m.name.split(".")[0] in PRIMARY_MATS | SECONDARY_MATS:
             m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = bc.hex_rgba(NEUTRAL)
 
-    objs = [o for o in scene.objects if o.type in ("MESH", "CURVE")]
+    objs = [o for o in scene.objects if o.type in ("MESH", "CURVE") and not o.hide_get()]
     layers = {}
     for o in objs:
         layers.setdefault(classify(o, species), []).append(o)
@@ -107,6 +115,11 @@ def render_species(species, stage, out, size, samples):
     else:
         fishobj = bpy.data.objects["fish"]
         anchors["fishCenter"] = project(cam, scene, fishobj.matrix_world.translation)
+        bowl = bpy.data.objects["bowl"]
+        bp = [project(cam, scene, bowl.matrix_world @ Vector(c)) for c in bowl.bound_box]
+        anchors["bowl"] = [min(p[0] for p in bp), min(p[1] for p in bp), max(p[0] for p in bp), max(p[1] for p in bp)]
+        # Water surface height (z = 0.62 + bowl centre offset) projected at the bowl centre
+        anchors["waterY"] = project(cam, scene, root.matrix_world @ Vector((0, 0, 2.07)))[1]
     # Bounding box of all visible geometry (for ground line / bubble placement)
     pts = []
     for o in objs:
@@ -132,9 +145,10 @@ def render_species(species, stage, out, size, samples):
                 # Glass never occludes the fish or habitat (it is drawn on top)
                 o.hide_render = cls in ("eye", "skip", "glass")
                 o.is_holdout = o not in members
-        scene.render.filepath = os.path.join(out, f"{stage}-{name}.png")
+        fn = f"{stage}-{pose}-{name}.png"
+        scene.render.filepath = os.path.join(out, fn)
         bpy.ops.render.render(write_still=True)
-        files[name] = f"{stage}-{name}.png"
+        files[name] = fn
     anchors["layers"] = files
     return anchors
 
@@ -150,7 +164,8 @@ if __name__ == "__main__":
     for sp in a.species.split(","):
         meta = {}
         for st in a.stages.split(","):
-            meta[st] = render_species(sp, st, os.path.join(a.out, sp), a.size, a.samples)
-            print("sprites", sp, st, list(meta[st]["layers"]))
+            for pose in (("awake",) if sp == "goldfish" else ("awake", "sleep")):
+                meta[f"{st}-{pose}"] = render_species(sp, st, os.path.join(a.out, sp), a.size, a.samples, pose)
+                print("sprites", sp, st, pose, list(meta[f"{st}-{pose}"]["layers"]))
         with open(os.path.join(a.out, sp, "anchors.json"), "w") as f:
             json.dump(meta, f, indent=1)

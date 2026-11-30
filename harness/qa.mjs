@@ -58,19 +58,31 @@ const fixture = (pets, at = DAY) => `fixture.html?qa=1&at=${encodeURIComponent(a
         Array.from(document.querySelectorAll(".pet-slot svg[data-stage]")).map((svg) => {
             const pos = svg.querySelector("[data-pos]")
             const box = pos.getBBox()
-            return { stage: svg.getAttribute("data-stage"), shapes: pos.querySelectorAll("ellipse,circle,path,rect").length, w: +box.width.toFixed(1), h: +box.height.toFixed(1), stripes: !!svg.querySelector("[data-tail-stripe]"), ruff: pos.innerHTML.includes("#FFF8EE") }
+            const imgs = Array.from(pos.querySelectorAll("image"))
+            return {
+                stage: svg.getAttribute("data-stage"),
+                shapes: pos.querySelectorAll("image,ellipse,circle,path").length,
+                w: +box.width.toFixed(1),
+                h: +box.height.toFixed(1),
+                atlas: (imgs[0]?.getAttribute("href") || "").split("/").pop(),
+                layers: imgs.length,
+                loaded: imgs.every((im) => im.getBBox().width > 0),
+                eyes: pos.querySelectorAll("[data-eye]").length,
+            }
         })
     )
     await o.page.screenshot({ path: path.join(shots, "gate01-species-stages.png"), fullPage: true })
     await o.ctx.close()
     const stagesOk = r.every((x, i) => x.stage === ["baby", "kid", "grown"][i % 3] && x.shapes > 5)
-    // Feature-per-stage: kid+ cats have stripes, grown cat has the ruff
+    // Feature-per-stage: each stage draws from its own rendered atlas (collar, stripes, ruff, fancy tail)
     const cat = r.slice(3, 6)
-    const featureOk = !cat[0].stripes && cat[1].stripes && cat[2].stripes && cat[2].ruff && !cat[1].ruff
+    const atlases = r.map((x) => x.atlas)
+    const featureOk = new Set(atlases).size === 9 && r.every((x, i) => x.atlas === `${pets[i].species}-${pets[i].stage}.webp` && x.layers >= (pets[i].species === "goldfish" ? 3 : 4) && x.eyes >= 1)
     record(1, "All 3 species × 3 stages render with no console errors", stagesOk && featureOk && r.length === 9 && o.errors.length === 0, {
         rendered: r.length,
         perPet: r.map((x, i) => ({ pet: pets[i].petId, stage: x.stage, shapes: x.shapes })),
-        catStageFeatures: { kidStripes: cat[1].stripes, grownRuff: cat[2].ruff, babyHasNoStripes: !cat[0].stripes },
+        atlasPerPet: atlases,
+        layersPerPet: r.map((x) => x.layers),
         consoleErrors: o.errors,
         screenshot: "screenshots/gate01-species-stages.png",
     })
@@ -418,11 +430,11 @@ const fixture = (pets, at = DAY) => `fixture.html?qa=1&at=${encodeURIComponent(a
             window.__PIP_QA__.offset -= 3600 * 1000
             return {
                 stageAttr: svg?.getAttribute("data-stage"),
-                hasBowl: !!svg?.querySelector("[data-water]"),
+                hasBowl: !!svg?.querySelector("image[href*='goldfish']"),
                 catTail: !!svg?.querySelector("[data-tail][data-kind='cat']"),
                 nameplate: habitat ? habitat.textContent : "",
                 html,
-                posScale: posG ? posG.getAttribute("transform") : "",
+                posScale: posG ? posG.querySelector("[data-h]")?.getAttribute("data-h") : "",
                 podFixed: props.mode === "pod" ? (lastPod ? getComputedStyle(lastPod).position : "none") : "n/a",
                 podLeft: lastPod && props.mode === "pod" ? lastPod.style.left : "",
                 podRight: lastPod && props.mode === "pod" ? lastPod.style.right : "",
@@ -448,8 +460,11 @@ const fixture = (pets, at = DAY) => `fixture.html?qa=1&at=${encodeURIComponent(a
         ["allowHide", { mode: "pod", allowHide: true }, { mode: "pod", allowHide: false }, (a, b) => a.hideBtn && !b.hideBtn],
         ["size", { size: 60 }, { size: 140 }, (a, b) => a.posScale !== b.posScale],
         ["size (pod)", { mode: "pod", size: 60 }, { mode: "pod", size: 140 }, (a, b) => b.podWidth > a.podWidth * 2],
-        ["primaryColor", { primaryColor: "#E9A15B" }, { primaryColor: "#3366FF" }, (a, b) => !a.html.includes("#3366FF") && b.html.includes("#3366FF")],
-        ["secondaryColor", { secondaryColor: "#8A5A35" }, { secondaryColor: "#22AA44" }, (a, b) => !a.html.includes("#22AA44") && b.html.includes("#22AA44")],
+        ["dogColourway", { dogColourway: "golden" }, { dogColourway: "black" }, (a, b) => a.html.includes("#E2B07A") && b.html.includes("#2B2624")],
+        ["catColourway", { species: "cat", catColourway: "grey" }, { species: "cat", catColourway: "lilac" }, (a, b) => a.html.includes("#C9C2B8") && b.html.includes("#B8A9B5")],
+        ["fishColourway", { species: "goldfish", fishColourway: "orange" }, { species: "goldfish", fishColourway: "pearl" }, (a, b) => a.html.includes("#F08A4B") && b.html.includes("#F6EFE8")],
+        ["primaryColor (Custom)", { dogColourway: "custom", primaryColor: "#E9A15B" }, { dogColourway: "custom", primaryColor: "#3366FF" }, (a, b) => !a.html.includes("#3366FF") && b.html.includes("#3366FF")],
+        ["secondaryColor (Custom)", { dogColourway: "custom", secondaryColor: "#8A5A35" }, { dogColourway: "custom", secondaryColor: "#22AA44" }, (a, b) => !a.html.includes("#22AA44") && b.html.includes("#22AA44")],
         ["habitatColor", { habitatColor: "#FFF6EA" }, { habitatColor: "#123456" }, (a, b) => a.habitatBg !== b.habitatBg],
         ["habitatStyle", { habitatStyle: "card" }, { habitatStyle: "bare" }, (a, b) => a.habitatBg !== b.habitatBg],
         ["showMeters", { showMeters: true }, { showMeters: false }, (a, b) => a.meters === 3 && b.meters === 0],
@@ -485,7 +500,7 @@ const fixture = (pets, at = DAY) => `fixture.html?qa=1&at=${encodeURIComponent(a
         nightTable.push({ control: name, asleepAt2330: res, pass: ok })
     }
     const all = [...table, ...nightTable]
-    record(11, "Every control changes what it names (20 controls)", all.every((r) => r.pass), { checks: all.length, table: all })
+    record(11, "Every control changes what it names (23 controls)", all.every((r) => r.pass), { checks: all.length, table: all })
 }
 
 // ── Gate 12: frame budget, three instances ──

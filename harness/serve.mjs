@@ -2,7 +2,7 @@
 import http from "node:http"
 import fs from "node:fs"
 import path from "node:path"
-const types = { ".html": "text/html", ".js": "text/javascript", ".png": "image/png", ".json": "application/json" }
+const types = { ".html": "text/html", ".js": "text/javascript", ".png": "image/png", ".json": "application/json", ".webp": "image/webp" }
 export function serve(dir, port = 0) {
     return new Promise((resolve) => {
         const srv = http.createServer((req, res) => {

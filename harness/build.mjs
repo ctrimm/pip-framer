@@ -22,6 +22,12 @@ const opts = {
     logLevel: "info",
 }
 for (const e of entries) fs.copyFileSync(path.join(here, "pages", `${e}.html`), path.join(here, "dist", `${e}.html`))
+// Sprite atlases are served locally so QA never depends on the network
+const atlasDir = path.join(here, "..", "art", "atlas")
+if (fs.existsSync(atlasDir)) {
+    fs.mkdirSync(path.join(here, "dist", "atlas"), { recursive: true })
+    for (const f of fs.readdirSync(atlasDir)) if (f.endsWith(".webp")) fs.copyFileSync(path.join(atlasDir, f), path.join(here, "dist", "atlas", f))
+}
 
 if (process.argv.includes("--serve")) {
     const ctx = await esbuild.context(opts)

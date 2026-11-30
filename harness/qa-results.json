@@ -1,7 +1,7 @@
 {
   "product": "Pip",
   "component": "component/Pip.tsx",
-  "ranAt": "2026-11-29T22:26:55.782Z",
+  "ranAt": "2026-11-30T00:43:37.666Z",
   "environment": {
     "runner": "harness/qa.mjs",
     "browser": "Chromium (Playwright, headless), timezone America/New_York",
@@ -20,54 +20,71 @@
           {
             "pet": "dog-baby",
             "stage": "baby",
-            "shapes": 18
+            "shapes": 10
           },
           {
             "pet": "dog-kid",
             "stage": "kid",
-            "shapes": 20
+            "shapes": 10
           },
           {
             "pet": "dog-grown",
             "stage": "grown",
-            "shapes": 21
+            "shapes": 10
           },
           {
             "pet": "cat-baby",
             "stage": "baby",
-            "shapes": 17
+            "shapes": 10
           },
           {
             "pet": "cat-kid",
             "stage": "kid",
-            "shapes": 18
+            "shapes": 10
           },
           {
             "pet": "cat-grown",
             "stage": "grown",
-            "shapes": 19
+            "shapes": 10
           },
           {
             "pet": "goldfish-baby",
             "stage": "baby",
-            "shapes": 9
+            "shapes": 6
           },
           {
             "pet": "goldfish-kid",
             "stage": "kid",
-            "shapes": 9
+            "shapes": 6
           },
           {
             "pet": "goldfish-grown",
             "stage": "grown",
-            "shapes": 9
+            "shapes": 6
           }
         ],
-        "catStageFeatures": {
-          "kidStripes": true,
-          "grownRuff": true,
-          "babyHasNoStripes": true
-        },
+        "atlasPerPet": [
+          "dog-baby.webp",
+          "dog-kid.webp",
+          "dog-grown.webp",
+          "cat-baby.webp",
+          "cat-kid.webp",
+          "cat-grown.webp",
+          "goldfish-baby.webp",
+          "goldfish-kid.webp",
+          "goldfish-grown.webp"
+        ],
+        "layersPerPet": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3
+        ],
         "consoleErrors": [],
         "screenshot": "screenshots/gate01-species-stages.png"
       }
@@ -77,8 +94,8 @@
       "name": "Pupils track the cursor; blink cycle runs; tap produces squash + happy face",
       "pass": true,
       "evidence": {
-        "pupilOffsetCursorLeft": -1.44,
-        "pupilOffsetCursorRight": 1.5,
+        "pupilOffsetCursorLeft": -1.43,
+        "pupilOffsetCursorRight": 1.43,
         "pupilTravelClampUnits": 1.5,
         "blinksIn8s": 2,
         "tap": {
@@ -204,9 +221,9 @@
           }
         },
         "liveNormal2hFrom80": {
-          "snacks": 71.99968233344184,
-          "play": 73.99976175008138,
-          "rest": 69.9996029168023
+          "snacks": 71.99968811116537,
+          "play": 73.99976608337403,
+          "rest": 69.99961013895671
         }
       }
     },
@@ -226,9 +243,9 @@
         },
         "afterReload": {
           "meters": {
-            "snacks": 54.999674777832034,
-            "play": 54.999756083374024,
-            "rest": 54.99959347229004
+            "snacks": 54.9996764444987,
+            "play": 54.99975733337402,
+            "rest": 54.99959555562337
           },
           "care": 5
         },
@@ -300,7 +317,7 @@
       "name": "Hidden tab: no decay and no animation frames while hidden",
       "pass": true,
       "evidence": {
-        "framesWhileVisible500ms": 31,
+        "framesWhileVisible500ms": 30,
         "framesWhileHidden2500ms": 0,
         "snacksWhenHidden": 69.9986,
         "snacksAfter1hHiddenThenVisible": 69.9972,
@@ -318,7 +335,7 @@
         "playDelta": 35,
         "feedDelta": 35,
         "moveDuringCare": 0,
-        "frames": 317
+        "frames": 316
       }
     },
     {
@@ -346,10 +363,10 @@
     },
     {
       "gate": 11,
-      "name": "Every control changes what it names (20 controls)",
+      "name": "Every control changes what it names (23 controls)",
       "pass": true,
       "evidence": {
-        "checks": 21,
+        "checks": 24,
         "table": [
           {
             "control": "species",
@@ -384,11 +401,23 @@
             "pass": true
           },
           {
-            "control": "primaryColor",
+            "control": "dogColourway",
             "pass": true
           },
           {
-            "control": "secondaryColor",
+            "control": "catColourway",
+            "pass": true
+          },
+          {
+            "control": "fishColourway",
+            "pass": true
+          },
+          {
+            "control": "primaryColor (Custom)",
+            "pass": true
+          },
+          {
+            "control": "secondaryColor (Custom)",
             "pass": true
           },
           {
@@ -457,7 +486,7 @@
       "evidence": {
         "frames": 360,
         "p50ms": 16.7,
-        "p95ms": 16.8,
+        "p95ms": 16.7,
         "during": "cursor moving, play + feed vignettes on all three",
         "browser": "headless Chromium, 1280×800, DPR 1"
       }

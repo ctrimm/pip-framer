@@ -8,6 +8,8 @@
   // QA flags: ?qa=1 enables the hook; ?at=2026-11-29T23:30:00 starts the injected clock there.
   (function () {
     var q = new URLSearchParams(location.search)
+    // Sprite atlases: local copies unless ?cdn=1
+    if (!q.get("cdn")) window.__PIP_ASSET_BASE__ = "./atlas/"
     if (!q.get("qa")) return
     var at = q.get("at")
     var base = at ? new Date(at).getTime() : Date.now()

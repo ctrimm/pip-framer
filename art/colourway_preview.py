@@ -7,9 +7,9 @@ import os
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 COLOURWAYS = {
-    "dog": [("Golden", "#E2B07A", "#9C6B47"), ("Cream", "#F3E4CF", "#A8693E"), ("Chocolate", "#8B5A3C", "#5A3825"), ("Black & tan", "#3A302B", "#C68A55"), ("Snow", "#F7F4F0", "#D9CFC4")],
-    "cat": [("Grey", "#C9C2B8", "#7E766C"), ("Ginger", "#EE9F57", "#C4652C"), ("Black", "#3B3633", "#2A2523"), ("Cream", "#F2E6D6", "#D4B896"), ("Blue", "#8C96A8", "#5F6A7D")],
-    "goldfish": [("Orange", "#F08A4B", "#F5C16C"), ("Red & white", "#E8452F", "#FFF4E8"), ("Gold", "#F2B33D", "#FFE08A"), ("Black moor", "#3A3A42", "#6A6A78"), ("Sky", "#5DA9E9", "#BDE3FF")],
+    "dog": [("Golden", "#E2B07A", "#9C6B47"), ("Cream", "#F3E4CF", "#A8693E"), ("Chocolate", "#8B5A3C", "#5A3825"), ("Black & tan", "#3A302B", "#C68A55"), ("Snow", "#F7F4F0", "#D9CFC4"), ("All black", "#2B2624", "#1F1B19"), ("Red", "#B5532E", "#7A3420")],
+    "cat": [("Grey", "#C9C2B8", "#7E766C"), ("Ginger", "#EE9F57", "#C4652C"), ("Black", "#3B3633", "#2A2523"), ("Cream", "#F2E6D6", "#D4B896"), ("Blue", "#8C96A8", "#5F6A7D"), ("Lilac", "#B8A9B5", "#8A7A88")],
+    "goldfish": [("Orange", "#F08A4B", "#F5C16C"), ("Red & white", "#E8452F", "#FFF4E8"), ("Gold", "#F2B33D", "#FFE08A"), ("Black moor", "#3A3A42", "#6A6A78"), ("Sky", "#5DA9E9", "#BDE3FF"), ("Pearl", "#F6EFE8", "#F28C38")],
 }
 ORDER = {"dog": ["tail", "primary", "secondary", "fixed"], "cat": ["tail", "primary", "secondary", "fixed"], "goldfish": ["back", "primary", "secondary", "fixed", "glass"]}
 INK = (30, 22, 18, 255)
@@ -46,7 +46,8 @@ def draw_eyes(img, eyes, scale):
 
 
 def compose(sprite_dir, species, stage, primary, secondary):
-    meta = json.load(open(os.path.join(sprite_dir, species, "anchors.json")))[stage]
+    allm = json.load(open(os.path.join(sprite_dir, species, "anchors.json")))
+    meta = allm.get(f"{stage}-awake") or allm[stage]
     base = None
     for name in ORDER[species]:
         if name not in meta["layers"]:
@@ -76,7 +77,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     species = a.species.split(",")
     S, left, top = a.cell, 150, 10
-    sheet = Image.new("RGB", (left + 5 * S, top + len(species) * (S + 34)), "#FFFFFF")
+    sheet = Image.new("RGB", (left + 7 * S, top + len(species) * (S + 34)), "#FFFFFF")
     d = ImageDraw.Draw(sheet)
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)
     small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)

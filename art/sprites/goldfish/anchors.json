@@ -1,6 +1,92 @@
 {
- "grown": {
-  "size": 400,
+ "baby-awake": {
+  "size": 512,
+  "eyes": [
+   {
+    "name": "feye1",
+    "x": 0.5792009830474854,
+    "y": 0.5099245309829712,
+    "r": 0.030865609645843506,
+    "facing": 0.8667799606919289
+   },
+   {
+    "name": "feye-1",
+    "x": 0.6154898405075073,
+    "y": 0.4785941243171692,
+    "r": 0.029139116406440735,
+    "facing": -0.3670685701072216
+   }
+  ],
+  "fishCenter": [
+   0.5306571125984192,
+   0.5104870796203613
+  ],
+  "bowl": [
+   0.030218157917261124,
+   0.13995444774627686,
+   1.010859489440918,
+   1.0005729974946007
+  ],
+  "waterY": 0.2990623116493225,
+  "bbox": [
+   0.030218157917261124,
+   0.13995444774627686,
+   1.010859489440918,
+   1.0005729974946007
+  ],
+  "layers": {
+   "glass": "baby-awake-glass.png",
+   "back": "baby-awake-back.png",
+   "primary": "baby-awake-primary.png",
+   "fixed": "baby-awake-fixed.png",
+   "secondary": "baby-awake-secondary.png"
+  }
+ },
+ "kid-awake": {
+  "size": 512,
+  "eyes": [
+   {
+    "name": "feye1",
+    "x": 0.5963396430015564,
+    "y": 0.5097259283065796,
+    "r": 0.04176288843154907,
+    "facing": 0.8625994697213173
+   },
+   {
+    "name": "feye-1",
+    "x": 0.6432176232337952,
+    "y": 0.4681698679924011,
+    "r": 0.03866332769393921,
+    "facing": -0.3803807273507118
+   }
+  ],
+  "fishCenter": [
+   0.5306571125984192,
+   0.5104870796203613
+  ],
+  "bowl": [
+   0.030218157917261124,
+   0.13995444774627686,
+   1.010859489440918,
+   1.0005729974946007
+  ],
+  "waterY": 0.2990623116493225,
+  "bbox": [
+   0.030218157917261124,
+   0.13995444774627686,
+   1.010859489440918,
+   1.0005729974946007
+  ],
+  "layers": {
+   "glass": "kid-awake-glass.png",
+   "back": "kid-awake-back.png",
+   "primary": "kid-awake-primary.png",
+   "fixed": "kid-awake-fixed.png",
+   "secondary": "kid-awake-secondary.png"
+  }
+ },
+ "grown-awake": {
+  "size": 512,
   "eyes": [
    {
     "name": "feye1",
@@ -21,6 +107,13 @@
    0.5306571125984192,
    0.5104870796203613
   ],
+  "bowl": [
+   0.030218157917261124,
+   0.13995444774627686,
+   1.010859489440918,
+   1.0005729974946007
+  ],
+  "waterY": 0.2990623116493225,
   "bbox": [
    0.030218157917261124,
    0.13995444774627686,
@@ -28,11 +121,11 @@
    1.0005729974946007
   ],
   "layers": {
-   "glass": "grown-glass.png",
-   "back": "grown-back.png",
-   "primary": "grown-primary.png",
-   "fixed": "grown-fixed.png",
-   "secondary": "grown-secondary.png"
+   "glass": "grown-awake-glass.png",
+   "back": "grown-awake-back.png",
+   "primary": "grown-awake-primary.png",
+   "fixed": "grown-awake-fixed.png",
+   "secondary": "grown-awake-secondary.png"
   }
  }
 }
