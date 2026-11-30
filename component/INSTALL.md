@@ -63,7 +63,9 @@ are for those images, and only for the species and stage on screen.
 | Night sleep | On/off. |
 | Sleep from / Sleep to | Night window in the visitor's local time, 24-hour, half-hour steps (default 22–7). |
 | Greeting | Bubble on a visitor's first visit and after 8+ hours away. Empty = none. |
-| Stage | Auto (earned by care) or force Baby / Kid / Grown. |
+| Grows up | Yes: Baby → Kid → Grown as visitors care for it. No: stays one size. |
+| Stage | Auto (earned by care; stays Baby when Grows up is off) or fix Baby / Kid / Grown. |
+| On tap | Trick + hearts (default), Hearts, or Squash only. |
 
 ## 4. How care works (for your own reference)
 
@@ -74,7 +76,10 @@ are for those images, and only for the species and stage on screen.
   Nothing decays while the tab is hidden.
 - **Feed** +35 Snacks. **Play** +35 Play and −5 Rest, with a ~5-second game
   (tap Play again to stop). **Nap** toggles sleep. Tapping the pet squashes it
-  and makes it smile; tapping a sleeping pet wakes it.
+  and makes it smile; tapping a sleeping pet wakes it. With **On tap = Trick +
+  hearts** it also does a trick (dog: backflip or happy wiggle; cat: pounce or
+  big stretch; goldfish: loop-the-loop with a burst of bubbles) and hearts
+  float up. Tapping never changes the meters.
 - Asleep when: in the night window (until the visitor interacts), napping, or
   Rest below 15 (it wakes once Rest is back to 35, or when tapped).
 - Mood, in priority: Asleep → Hungry (Snacks < 30) → Bored (Play < 30) →
@@ -95,7 +100,7 @@ are for those images, and only for the species and stage on screen.
 - One animation loop per instance. It pauses while the tab is hidden or the
   pet is off-screen.
 - Reduced motion (`prefers-reduced-motion`): no wandering, no play vignettes,
-  no hop-in. Blinks, feeding and naps still work, and Play applies its meter
+  no tap tricks, no hop-in. Blinks, feeding and naps still work, and Play applies its meter
   change with one gentle bounce.
 - Keyboard: the pet itself is a button (Enter or Space pets it or wakes it), then
   Feed, Play, Nap. Focus rings are visible.

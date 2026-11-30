@@ -404,11 +404,14 @@ const fixture = (pets, at = DAY) => `fixture.html?qa=1&at=${encodeURIComponent(a
         const a = dog.getState().meters
         await wait(2000)
         const x2 = dog.pos().x
-        return { patrolDx: Math.abs(x1 - x0), fishMove: Math.hypot(f1.x - f0.x, f1.y - f0.y), playVignette: playAct, playDelta: a.play - b.play, feedDelta: a.snacks - b.snacks, moveDuringCare: Math.abs(x2 - x1), frames: dog.frames() }
+        dog.tap()
+        await wait(500)
+        const tapTricks = dog.tricks()
+        return { tapTricks, patrolDx: Math.abs(x1 - x0), fishMove: Math.hypot(f1.x - f0.x, f1.y - f0.y), playVignette: playAct, playDelta: a.play - b.play, feedDelta: a.snacks - b.snacks, moveDuringCare: Math.abs(x2 - x1), frames: dog.frames() }
     })
     await o.page.screenshot({ path: path.join(shots, "gate09-reduced-motion.png") })
     await o.ctx.close()
-    record(9, "Reduced motion: no patrol or vignette motion; Feed (and Play's meter effect) still work", r.patrolDx < 0.01 && r.fishMove < 1 && r.playVignette === null && Math.abs(r.playDelta - 35) < 1 && Math.abs(r.feedDelta - 35) < 1 && r.moveDuringCare < 0.01 && r.frames > 0, r)
+    record(9, "Reduced motion: no patrol, vignette or tap tricks; Feed (and Play's meter effect) still work", r.patrolDx < 0.01 && r.fishMove < 1 && r.playVignette === null && Math.abs(r.playDelta - 35) < 1 && Math.abs(r.feedDelta - 35) < 1 && r.moveDuringCare < 0.01 && r.frames > 0 && r.tapTricks === 0, r)
 }
 
 // ── Gate 10: corner pod ──
@@ -541,8 +544,35 @@ const fixture = (pets, at = DAY) => `fixture.html?qa=1&at=${encodeURIComponent(a
         const ok = name === "sleepTo" ? res[0] === false && res[1] === true : res[0] === true && res[1] === false
         nightTable.push({ control: name, asleepAt2330: res, pass: ok })
     }
-    const all = [...table, ...nightTable]
-    record(11, "Every control changes what it names (23 controls)", all.every((r) => r.pass), { checks: all.length, table: all })
+    // Grows up / On tap: need state (care points) and a click, so probe them directly
+    const extraTable = []
+    {
+        const c = await newCtx()
+        const p = await openIn(c, `controls.html?qa=1&at=${encodeURIComponent(DAY)}`)
+        const growth = []
+        for (const grows of [true, false]) growth.push(await p.page.evaluate(async (grows) => {
+            const { idx, id } = await window.mount({ greeting: "", petId: "grow-" + grows, grows })
+            window.__pip[idx].setCare(120)
+            await new Promise((r) => setTimeout(r, 200))
+            return document.getElementById(id).querySelector("svg[data-stage]").getAttribute("data-stage")
+        }, grows))
+        extraTable.push({ control: "grows", stageAtCare120: growth, pass: growth[0] === "grown" && growth[1] === "baby" })
+        const taps = []
+        for (const tapReaction of ["trick", "hearts", "squash"]) taps.push(await p.page.evaluate(async (tapReaction) => {
+            const { idx, id } = await window.mount({ greeting: "", petId: "tap-" + tapReaction, tapReaction, nightSleep: false })
+            const h = window.__pip[idx]
+            h.setMeters({ snacks: 80, play: 80, rest: 80 })
+            await new Promise((r) => setTimeout(r, 100))
+            h.tap()
+            await new Promise((r) => setTimeout(r, 450))
+            const slot = document.getElementById(id)
+            return { hearts: slot.querySelectorAll("[data-heart]").length, tricks: h.tricks(), rotated: (slot.querySelector("[data-trick]")?.style.transform || "") }
+        }, tapReaction))
+        extraTable.push({ control: "tapReaction", taps, pass: taps[0].hearts > 0 && taps[0].tricks === 1 && taps[1].hearts > 0 && taps[1].tricks === 0 && taps[2].hearts === 0 && taps[2].tricks === 0 })
+        await c.close()
+    }
+    const all = [...table, ...nightTable, ...extraTable]
+    record(11, "Every control changes what it names (25 controls)", all.every((r) => r.pass), { checks: all.length, table: all })
 }
 
 // ── Gate 12: frame budget, three instances ──

@@ -1,7 +1,7 @@
 {
   "product": "Pip",
   "component": "component/Pip.tsx",
-  "ranAt": "2026-11-30T01:06:28.347Z",
+  "ranAt": "2026-11-30T01:17:13.629Z",
   "environment": {
     "runner": "harness/qa.mjs",
     "browser": "Chromium (Playwright, headless), timezone America/New_York",
@@ -95,13 +95,13 @@
       "pass": true,
       "evidence": {
         "parts": {
-          "tongueValues": 297,
-          "whiskerValues": 328,
+          "tongueValues": 296,
+          "whiskerValues": 304,
           "maxWhisker": 9.03,
           "bubbleSpawnDistances": [
-            1.3,
             1.4,
-            1.3,
+            1.4,
+            1.4,
             1.4
           ],
           "mouthAnchor": true
@@ -137,7 +137,7 @@
           "feedEndedBy3s": true
         },
         "play": {
-          "playDelta": 34.99999999999999,
+          "playDelta": 35,
           "restDelta": -5,
           "activeAt4500ms": "play",
           "activeAt5500ms": null
@@ -233,9 +233,9 @@
           }
         },
         "liveNormal2hFrom80": {
-          "snacks": 71.99969411105685,
-          "play": 73.99977058329264,
-          "rest": 69.99961763882108
+          "snacks": 71.9996964444987,
+          "play": 73.99977233337403,
+          "rest": 69.99962055562337
         }
       }
     },
@@ -255,9 +255,9 @@
         },
         "afterReload": {
           "meters": {
-            "snacks": 54.99966777777778,
-            "play": 54.99975083333333,
-            "rest": 54.999584722222224
+            "snacks": 54.999677444390194,
+            "play": 54.99975808329264,
+            "rest": 54.99959680548774
           },
           "care": 5
         },
@@ -338,16 +338,17 @@
     },
     {
       "gate": 9,
-      "name": "Reduced motion: no patrol or vignette motion; Feed (and Play's meter effect) still work",
+      "name": "Reduced motion: no patrol, vignette or tap tricks; Feed (and Play's meter effect) still work",
       "pass": true,
       "evidence": {
+        "tapTricks": 0,
         "patrolDx": 0,
         "fishMove": 0,
         "playVignette": null,
         "playDelta": 35,
         "feedDelta": 35,
         "moveDuringCare": 0,
-        "frames": 316
+        "frames": 344
       }
     },
     {
@@ -375,10 +376,10 @@
     },
     {
       "gate": 11,
-      "name": "Every control changes what it names (23 controls)",
+      "name": "Every control changes what it names (25 controls)",
       "pass": true,
       "evidence": {
-        "checks": 24,
+        "checks": 26,
         "table": [
           {
             "control": "species",
@@ -485,6 +486,35 @@
             "asleepAt2330": [
               false,
               true
+            ],
+            "pass": true
+          },
+          {
+            "control": "grows",
+            "stageAtCare120": [
+              "grown",
+              "baby"
+            ],
+            "pass": true
+          },
+          {
+            "control": "tapReaction",
+            "taps": [
+              {
+                "hearts": 1,
+                "tricks": 1,
+                "rotated": "rotate(-222.23deg)"
+              },
+              {
+                "hearts": 1,
+                "tricks": 0,
+                "rotated": ""
+              },
+              {
+                "hearts": 0,
+                "tricks": 0,
+                "rotated": ""
+              }
             ],
             "pass": true
           }

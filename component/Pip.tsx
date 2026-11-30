@@ -487,6 +487,8 @@ interface PipProps {
     sleepTo: number
     greeting: string
     stage: StageOverride
+    grows: boolean
+    tapReaction: TapReaction
     style?: React.CSSProperties
 }
 
@@ -513,7 +515,30 @@ const DEFAULTS: PipProps = {
     sleepTo: 7,
     greeting: "Hi! I'm Pip. Stay a while?",
     stage: "auto",
+    grows: true,
+    tapReaction: "trick",
 }
+
+type TapReaction = "trick" | "hearts" | "squash"
+
+/** Stage shown: an explicit pick wins; Auto follows care, or stays Baby when growing is off. */
+function resolveStage(pick: StageOverride, grows: boolean, care: number): Stage {
+    if (pick !== "auto") return pick as Stage
+    return grows === false ? "baby" : stageFor(care)
+}
+
+/** Top of the pet relative to its origin (feet for dog/cat, body centre for fish), in habitat units. */
+function petTopY(species: Species, stage: Stage, size: number): number {
+    const pm = SPRITES[species]?.[stage]?.poses.awake
+    if (!pm) return -100
+    if (species === "goldfish") {
+        const C = FISH_WIDTH[stage] / (pm.bbox[2] - pm.bbox[0])
+        return (pm.bbox[1] - (pm.fish as [number, number])[1]) * C
+    }
+    return -STAGE_HEIGHT[stage] * size
+}
+
+const HEART = "M0,3 C-6,-2 -5,-7 -2.6,-7 C-1.2,-7 0,-6 0,-4.8 C0,-6 1.2,-7 2.6,-7 C5,-7 6,-2 0,3 Z"
 
 type Activity =
     | { kind: "feed"; start: number; x: number }
@@ -676,13 +701,19 @@ export default function Pip(incoming: Partial<PipProps>) {
     const nowR = isCanvas ? 0 : qaClock()
     const asleep = isCanvas ? false : isAsleep()
     const mood: Mood = isCanvas ? "content" : moodFor(asleep, s.meters, nowR, s.lastCareAt)
-    const stage: Stage = p.stage !== "auto" ? (p.stage as Stage) : stageFor(s.care)
+    const stage: Stage = resolveStage(p.stage, p.grows, s.care)
     const happy = !asleep && nowR < happyUntil
     const showGreeting = !!p.greeting && nowR < greetingUntil && !asleep
 
     // ── Motion (framer-motion springs for squash and hop) ────────────────
     const body = useAnimationControls()
     const pendingHop = React.useRef<"in" | "hop" | null>(null)
+    // Tricks spin/wiggle an inner group about the pet's centre, so squash and hop keep their ground origin
+    const trick = useAnimationControls()
+    const trickBusy = React.useRef(false)
+    const trickCount = React.useRef(0)
+    const burstReq = React.useRef(false)
+    const [hearts, setHearts] = React.useState<number[]>([])
     const squash = React.useCallback(async () => {
         await body.start({ scaleX: 1.16, scaleY: 0.8 }, { duration: 0.07 })
         await body.start({ scaleX: 1, scaleY: 1 }, { type: "spring", stiffness: 600, damping: 9 })
@@ -774,6 +805,44 @@ export default function Pip(incoming: Partial<PipProps>) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isAsleep, save, hop, rerender])
 
+    const doTrick = React.useCallback(async () => {
+        if (trickBusy.current) return
+        trickBusy.current = true
+        const n = trickCount.current++
+        const sp = live.current.p.species
+        try {
+            if (sp === "dog") {
+                if (n % 2 === 0) {
+                    // Backflip
+                    hop(28)
+                    await trick.start({ rotate: -360 }, { duration: 0.62, ease: [0.45, 0, 0.3, 1] })
+                    trick.set({ rotate: 0 })
+                } else {
+                    // Happy wiggle, then a little hop
+                    await trick.start({ rotate: [0, -12, 12, -10, 10, 0] }, { duration: 0.6 })
+                    await hop(18)
+                }
+            } else if (sp === "cat") {
+                if (n % 2 === 0) {
+                    // Butt-wiggle, then pounce
+                    await trick.start({ x: [0, -3, 3, -3, 3, 0] }, { duration: 0.45 })
+                    await hop(34)
+                } else {
+                    // Big stretch
+                    await trick.start({ scaleX: 1.22, scaleY: 0.84 }, { duration: 0.35, ease: "easeOut" })
+                    await trick.start({ scaleX: 1, scaleY: 1 }, { type: "spring", stiffness: 380, damping: 10 })
+                }
+            } else {
+                // Goldfish: a loop-the-loop and a burst of bubbles
+                burstReq.current = true
+                await trick.start({ rotate: 360 }, { duration: 0.7, ease: [0.45, 0, 0.3, 1] })
+                trick.set({ rotate: 0 })
+            }
+        } finally {
+            trickBusy.current = false
+        }
+    }, [trick, hop])
+
     const tapPet = React.useCallback(() => {
         if (wakeIfAsleep()) {
             save()
@@ -783,8 +852,15 @@ export default function Pip(incoming: Partial<PipProps>) {
         touch()
         squash()
         setHappyUntil(qaClock() + 1200)
+        const how = live.current.p.tapReaction || "trick"
+        if (how !== "squash") {
+            const id = Date.now() + Math.random()
+            setHearts((h) => [...h.slice(-3), id])
+            setTimeout(() => setHearts((h) => h.filter((x) => x !== id)), 1400)
+        }
+        if (how === "trick" && !live.current.reduced) setTimeout(() => doTrick(), 160)
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [squash, save, rerender])
+    }, [squash, save, rerender, doTrick])
 
     const dismiss = React.useCallback(() => {
         stateRef.current.dismissed = true
@@ -1099,6 +1175,13 @@ export default function Pip(incoming: Partial<PipProps>) {
             } else if (act && R && actT > 1.6) setActivity(null)
 
             // ── Bubbles (goldfish) ──────────────────────────────────────
+            if (fish && bubbles.length && burstReq.current) {
+                burstReq.current = false
+                const sp = hooks.pos?.querySelector("[data-mx]")
+                const mx = sp ? Number(sp.getAttribute("data-mx")) : petH * 0.45
+                const my = sp ? Number(sp.getAttribute("data-my")) : -2
+                for (let b = 0; b < 5; b++) bubbleState[b] = { x: pos.x + mx * pos.face + (Math.random() - 0.5) * 8, y: pos.y + my - b * 5, r: 1.4 + Math.random() * 2.2, alive: true }
+            }
             if (fish && bubbles.length) {
                 const rate = R || asleepNow ? 0 : moodNow === "thrilled" ? 1.6 : moodNow === "content" ? 0.6 : 0.25
                 bubbleAcc += rate * dt
@@ -1186,13 +1269,18 @@ export default function Pip(incoming: Partial<PipProps>) {
             id: live.current.p.petId,
             species: live.current.p.species,
             getState: () => JSON.parse(JSON.stringify(stateRef.current)),
+            setCare: (n: number) => {
+                stateRef.current.care = n
+                rerender()
+            },
             setMeters: (m: Partial<Meters>) => {
                 stateRef.current.meters = { ...stateRef.current.meters, ...m }
                 rerender()
             },
             isAsleep: () => isAsleep(),
             mood: () => moodFor(isAsleep(), stateRef.current.meters, qaClock(), stateRef.current.lastCareAt),
-            stage: () => (live.current.p.stage !== "auto" ? live.current.p.stage : stageFor(stateRef.current.care)),
+            stage: () => resolveStage(live.current.p.stage, live.current.p.grows, stateRef.current.care),
+            tricks: () => trickCount.current,
             activity: () => (activityRef.current ? activityRef.current.kind : null),
             feed: () => feed(),
             play: () => play(),
@@ -1322,8 +1410,27 @@ export default function Pip(incoming: Partial<PipProps>) {
                     </g>
                     <g data-pos="" transform={`translate(${geo ? geo.rest.x : 100},${geo ? geo.rest.y : 140})`}>
                         <motion.g animate={body} initial={false} style={{ originX: 0.5, originY: fish ? 0.5 : 1 }}>
-                            <PetSprite species={p.species} stage={stage} pose={asleep ? "sleep" : "awake"} uid={uid} mood={mood} happy={happy} size={sizeK} />
+                            <motion.g data-trick="" animate={trick} initial={false} style={{ originX: 0.5, originY: 0.5 }}>
+                                <PetSprite species={p.species} stage={stage} pose={asleep ? "sleep" : "awake"} uid={uid} mood={mood} happy={happy} size={sizeK} />
+                            </motion.g>
                         </motion.g>
+                        {hearts.map((id) => {
+                            const top = petTopY(p.species, stage, fish ? 1 : sizeK)
+                            return (
+                                <g key={id} data-heart="" transform={`translate(0,${(top - 4).toFixed(1)})`} pointerEvents="none">
+                                    {[-14, 0, 14].map((dx, i) => (
+                                        <motion.path
+                                            key={i}
+                                            d={HEART}
+                                            fill={i === 1 ? "#E8577A" : "#F08AA2"}
+                                            initial={{ x: dx * 0.3, y: 0, scale: 0.4, opacity: 0 }}
+                                            animate={reduced ? { opacity: [0, 1, 0] } : { x: dx, y: -22 - i * 5, scale: i === 1 ? 1.25 : 0.9, opacity: [0, 1, 0] }}
+                                            transition={{ duration: 1.2, delay: i * 0.08, ease: "easeOut" }}
+                                        />
+                                    ))}
+                                </g>
+                            )
+                        })}
                     </g>
                     {geo && <rect x={0} y={geo.water} width={200} height={160} fill="#9FD3F5" opacity={0.16} clipPath={`url(#${uid}-water)`} />}
                     {fish && <BowlLayer stage={stage} which="glass" />}
@@ -1435,5 +1542,7 @@ addPropertyControls(Pip, {
     sleepFrom: { type: ControlType.Number, title: "Sleep from", min: 0, max: 23.5, step: 0.5, unit: "h", defaultValue: DEFAULTS.sleepFrom, description: "Visitor's local time, 24-hour clock.", hidden: (x: any) => !x.nightSleep },
     sleepTo: { type: ControlType.Number, title: "Sleep to", min: 0, max: 23.5, step: 0.5, unit: "h", defaultValue: DEFAULTS.sleepTo, hidden: (x: any) => !x.nightSleep },
     greeting: { type: ControlType.String, title: "Greeting", defaultValue: DEFAULTS.greeting, displayTextArea: true, description: "Shown on a visitor's first visit, and when they come back after 8+ hours." },
-    stage: { type: ControlType.Enum, title: "Stage", options: ["auto", "baby", "kid", "grown"], optionTitles: ["Auto", "Baby", "Kid", "Grown"], defaultValue: DEFAULTS.stage, description: "Auto grows with care. Pick a stage to show it off." },
+    grows: { type: ControlType.Boolean, title: "Grows up", enabledTitle: "Yes", disabledTitle: "No", defaultValue: DEFAULTS.grows, description: "Yes: Baby → Kid → Grown as visitors care for it. No: stays one size." },
+    stage: { type: ControlType.Enum, title: "Stage", options: ["auto", "baby", "kid", "grown"], optionTitles: ["Auto", "Baby", "Kid", "Grown"], defaultValue: DEFAULTS.stage, description: "Auto follows Grows up (stays Baby when off). Pick a stage to fix it." },
+    tapReaction: { type: ControlType.Enum, title: "On tap", options: ["trick", "hearts", "squash"], optionTitles: ["Trick + hearts", "Hearts", "Squash only"], defaultValue: DEFAULTS.tapReaction, description: "What Pip does when a visitor clicks it." },
 })

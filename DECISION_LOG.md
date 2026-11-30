@@ -73,3 +73,9 @@ contradicts it; never let an unevidenced call harden into lore.
   asleep); the cat's whiskers sway and do a quick double twitch every few
   seconds; goldfish bubbles leave from the mouth anchor and flip with the
   fish. All of it is still under reduced motion.
+- **D16 — "Grows up" toggle and tap tricks (Cory, 2026-11-30).** Owners can
+  switch growth off (Auto then stays Baby; an explicit Stage still wins), so a
+  brand mascot can keep one look. Tapping the pet now does a species trick
+  plus floating hearts (On tap: Trick + hearts / Hearts / Squash only). Tricks
+  are cosmetic: no meter or care-point change, so tapping can't be farmed.
+  Under reduced motion only the squash and a fade of hearts remain.
