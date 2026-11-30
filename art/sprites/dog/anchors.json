@@ -21,6 +21,10 @@
    0.4997740089893341,
    0.5388661623001099
   ],
+  "tongueRoot": [
+   0.5003020167350769,
+   0.5184884667396545
+  ],
   "bbox": [
    0.20836558938026428,
    0.1589859127998352,
@@ -31,7 +35,8 @@
    "primary": "baby-awake-primary.png",
    "fixed": "baby-awake-fixed.png",
    "secondary": "baby-awake-secondary.png",
-   "tail": "baby-awake-tail.png"
+   "tail": "baby-awake-tail.png",
+   "tongue": "baby-awake-tongue.png"
   }
  },
  "baby-sleep": {
@@ -56,6 +61,10 @@
    0.4997671842575073,
    0.5827652513980865
   ],
+  "tongueRoot": [
+   0.5003129243850708,
+   0.5967587232589722
+  ],
   "bbox": [
    0.19865156710147858,
    0.25072401762008667,
@@ -66,7 +75,8 @@
    "primary": "baby-sleep-primary.png",
    "secondary": "baby-sleep-secondary.png",
    "tail": "baby-sleep-tail.png",
-   "fixed": "baby-sleep-fixed.png"
+   "fixed": "baby-sleep-fixed.png",
+   "tongue": "baby-sleep-tongue.png"
   }
  },
  "kid-awake": {
@@ -91,6 +101,10 @@
    0.4997740089893341,
    0.5388661623001099
   ],
+  "tongueRoot": [
+   0.5003020167350769,
+   0.5184884667396545
+  ],
   "bbox": [
    0.20836558938026428,
    0.1589859127998352,
@@ -101,7 +115,8 @@
    "primary": "kid-awake-primary.png",
    "fixed": "kid-awake-fixed.png",
    "secondary": "kid-awake-secondary.png",
-   "tail": "kid-awake-tail.png"
+   "tail": "kid-awake-tail.png",
+   "tongue": "kid-awake-tongue.png"
   }
  },
  "kid-sleep": {
@@ -126,6 +141,10 @@
    0.4997671842575073,
    0.5827652513980865
   ],
+  "tongueRoot": [
+   0.5003129243850708,
+   0.5967587232589722
+  ],
   "bbox": [
    0.19865156710147858,
    0.25072401762008667,
@@ -136,7 +155,8 @@
    "primary": "kid-sleep-primary.png",
    "secondary": "kid-sleep-secondary.png",
    "tail": "kid-sleep-tail.png",
-   "fixed": "kid-sleep-fixed.png"
+   "fixed": "kid-sleep-fixed.png",
+   "tongue": "kid-sleep-tongue.png"
   }
  },
  "grown-awake": {
@@ -161,6 +181,10 @@
    0.4997740089893341,
    0.5388661623001099
   ],
+  "tongueRoot": [
+   0.5003020167350769,
+   0.5184884667396545
+  ],
   "bbox": [
    0.20836558938026428,
    0.1589859127998352,
@@ -171,7 +195,8 @@
    "primary": "grown-awake-primary.png",
    "fixed": "grown-awake-fixed.png",
    "secondary": "grown-awake-secondary.png",
-   "tail": "grown-awake-tail.png"
+   "tail": "grown-awake-tail.png",
+   "tongue": "grown-awake-tongue.png"
   }
  },
  "grown-sleep": {
@@ -196,6 +221,10 @@
    0.4997671842575073,
    0.5827652513980865
   ],
+  "tongueRoot": [
+   0.5003129243850708,
+   0.5967587232589722
+  ],
   "bbox": [
    0.19865156710147858,
    0.25072401762008667,
@@ -206,7 +235,8 @@
    "primary": "grown-sleep-primary.png",
    "secondary": "grown-sleep-secondary.png",
    "tail": "grown-sleep-tail.png",
-   "fixed": "grown-sleep-fixed.png"
+   "fixed": "grown-sleep-fixed.png",
+   "tongue": "grown-sleep-tongue.png"
   }
  }
 }

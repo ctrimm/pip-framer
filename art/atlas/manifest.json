@@ -4,7 +4,7 @@
   "dog": {
    "baby": {
     "file": "dog-baby.webp",
-    "cols": 4,
+    "cols": 5,
     "rows": 2,
     "poses": {
      "awake": {
@@ -24,13 +24,18 @@
        "fixed": [
         3,
         0
+       ],
+       "tongue": [
+        4,
+        0
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "tongue"
       ],
       "eyes": [
        {
@@ -53,6 +58,10 @@
       "tail": [
        0.4998,
        0.5389
+      ],
+      "tongue": [
+       0.5003,
+       0.5185
       ]
      },
      "sleep": {
@@ -72,13 +81,18 @@
        "fixed": [
         3,
         1
+       ],
+       "tongue": [
+        4,
+        1
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "tongue"
       ],
       "eyes": [
        {
@@ -101,14 +115,18 @@
       "tail": [
        0.4998,
        0.5828
+      ],
+      "tongue": [
+       0.5003,
+       0.5968
       ]
      }
     },
-    "bytes": 33154
+    "bytes": 34986
    },
    "kid": {
     "file": "dog-kid.webp",
-    "cols": 4,
+    "cols": 5,
     "rows": 2,
     "poses": {
      "awake": {
@@ -128,13 +146,18 @@
        "fixed": [
         3,
         0
+       ],
+       "tongue": [
+        4,
+        0
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "tongue"
       ],
       "eyes": [
        {
@@ -157,6 +180,10 @@
       "tail": [
        0.4998,
        0.5389
+      ],
+      "tongue": [
+       0.5003,
+       0.5185
       ]
      },
      "sleep": {
@@ -176,13 +203,18 @@
        "fixed": [
         3,
         1
+       ],
+       "tongue": [
+        4,
+        1
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "tongue"
       ],
       "eyes": [
        {
@@ -205,14 +237,18 @@
       "tail": [
        0.4998,
        0.5828
+      ],
+      "tongue": [
+       0.5003,
+       0.5968
       ]
      }
     },
-    "bytes": 41678
+    "bytes": 43614
    },
    "grown": {
     "file": "dog-grown.webp",
-    "cols": 4,
+    "cols": 5,
     "rows": 2,
     "poses": {
      "awake": {
@@ -232,13 +268,18 @@
        "fixed": [
         3,
         0
+       ],
+       "tongue": [
+        4,
+        0
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "tongue"
       ],
       "eyes": [
        {
@@ -261,6 +302,10 @@
       "tail": [
        0.4998,
        0.5389
+      ],
+      "tongue": [
+       0.5003,
+       0.5185
       ]
      },
      "sleep": {
@@ -280,13 +325,18 @@
        "fixed": [
         3,
         1
+       ],
+       "tongue": [
+        4,
+        1
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "tongue"
       ],
       "eyes": [
        {
@@ -309,16 +359,20 @@
       "tail": [
        0.4998,
        0.5828
+      ],
+      "tongue": [
+       0.5003,
+       0.5968
       ]
      }
     },
-    "bytes": 41680
+    "bytes": 43600
    }
   },
   "cat": {
    "baby": {
     "file": "cat-baby.webp",
-    "cols": 4,
+    "cols": 6,
     "rows": 2,
     "poses": {
      "awake": {
@@ -338,13 +392,23 @@
        "fixed": [
         3,
         0
+       ],
+       "whiskerL": [
+        4,
+        0
+       ],
+       "whiskerR": [
+        5,
+        0
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "whiskerL",
+       "whiskerR"
       ],
       "eyes": [
        {
@@ -367,6 +431,14 @@
       "tail": [
        0.5915,
        0.6928
+      ],
+      "whiskerL": [
+       0.4367,
+       0.4848
+      ],
+      "whiskerR": [
+       0.5638,
+       0.4847
       ]
      },
      "sleep": {
@@ -386,13 +458,23 @@
        "fixed": [
         3,
         1
+       ],
+       "whiskerL": [
+        4,
+        1
+       ],
+       "whiskerR": [
+        5,
+        1
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "whiskerL",
+       "whiskerR"
       ],
       "eyes": [
        {
@@ -415,14 +497,22 @@
       "tail": [
        0.5945,
        0.7219
+      ],
+      "whiskerL": [
+       0.4345,
+       0.5642
+      ],
+      "whiskerR": [
+       0.5661,
+       0.5642
       ]
      }
     },
-    "bytes": 50618
+    "bytes": 50970
    },
    "kid": {
     "file": "cat-kid.webp",
-    "cols": 4,
+    "cols": 6,
     "rows": 2,
     "poses": {
      "awake": {
@@ -442,13 +532,23 @@
        "fixed": [
         3,
         0
+       ],
+       "whiskerL": [
+        4,
+        0
+       ],
+       "whiskerR": [
+        5,
+        0
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "whiskerL",
+       "whiskerR"
       ],
       "eyes": [
        {
@@ -471,6 +571,14 @@
       "tail": [
        0.5915,
        0.6928
+      ],
+      "whiskerL": [
+       0.4367,
+       0.4848
+      ],
+      "whiskerR": [
+       0.5638,
+       0.4847
       ]
      },
      "sleep": {
@@ -490,13 +598,23 @@
        "fixed": [
         3,
         1
+       ],
+       "whiskerL": [
+        4,
+        1
+       ],
+       "whiskerR": [
+        5,
+        1
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "whiskerL",
+       "whiskerR"
       ],
       "eyes": [
        {
@@ -519,14 +637,22 @@
       "tail": [
        0.5945,
        0.7219
+      ],
+      "whiskerL": [
+       0.4345,
+       0.5642
+      ],
+      "whiskerR": [
+       0.5661,
+       0.5642
       ]
      }
     },
-    "bytes": 47010
+    "bytes": 46914
    },
    "grown": {
     "file": "cat-grown.webp",
-    "cols": 4,
+    "cols": 6,
     "rows": 2,
     "poses": {
      "awake": {
@@ -546,13 +672,23 @@
        "fixed": [
         3,
         0
+       ],
+       "whiskerL": [
+        4,
+        0
+       ],
+       "whiskerR": [
+        5,
+        0
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "whiskerL",
+       "whiskerR"
       ],
       "eyes": [
        {
@@ -575,6 +711,14 @@
       "tail": [
        0.5915,
        0.6928
+      ],
+      "whiskerL": [
+       0.4367,
+       0.4848
+      ],
+      "whiskerR": [
+       0.5638,
+       0.4847
       ]
      },
      "sleep": {
@@ -594,13 +738,23 @@
        "fixed": [
         3,
         1
+       ],
+       "whiskerL": [
+        4,
+        1
+       ],
+       "whiskerR": [
+        5,
+        1
        ]
       },
       "order": [
        "tail",
        "primary",
        "secondary",
-       "fixed"
+       "fixed",
+       "whiskerL",
+       "whiskerR"
       ],
       "eyes": [
        {
@@ -623,10 +777,18 @@
       "tail": [
        0.5945,
        0.7219
+      ],
+      "whiskerL": [
+       0.4345,
+       0.5642
+      ],
+      "whiskerR": [
+       0.5661,
+       0.5642
       ]
      }
     },
-    "bytes": 47240
+    "bytes": 47224
    }
   },
   "goldfish": {
@@ -678,6 +840,10 @@
        0.6523,
        0.6094
       ],
+      "mouth": [
+       0.6474,
+       0.5373
+      ],
       "fish": [
        0.5307,
        0.5105
@@ -691,7 +857,7 @@
       "waterY": 0.2991
      }
     },
-    "bytes": 100846
+    "bytes": 100814
    },
    "kid": {
     "file": "goldfish-kid.webp",
@@ -741,6 +907,10 @@
        0.6934,
        0.6426
       ],
+      "mouth": [
+       0.6873,
+       0.5464
+      ],
       "fish": [
        0.5307,
        0.5105
@@ -754,7 +924,7 @@
       "waterY": 0.2991
      }
     },
-    "bytes": 102702
+    "bytes": 102696
    },
    "grown": {
     "file": "goldfish-grown.webp",
@@ -804,6 +974,10 @@
        0.7363,
        0.6758
       ],
+      "mouth": [
+       0.7277,
+       0.5557
+      ],
       "fish": [
        0.5307,
        0.5105
@@ -817,7 +991,7 @@
       "waterY": 0.2991
      }
     },
-    "bytes": 103978
+    "bytes": 103958
    }
   }
  }

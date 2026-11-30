@@ -21,6 +21,14 @@
    0.59148108959198,
    0.6928344964981079
   ],
+  "whiskerLRoot": [
+   0.4366864860057831,
+   0.4847513437271118
+  ],
+  "whiskerRRoot": [
+   0.5638308525085449,
+   0.4847198724746704
+  ],
   "bbox": [
    0.20153294503688812,
    0.01751798391342163,
@@ -31,7 +39,9 @@
    "primary": "baby-awake-primary.png",
    "fixed": "baby-awake-fixed.png",
    "secondary": "baby-awake-secondary.png",
-   "tail": "baby-awake-tail.png"
+   "tail": "baby-awake-tail.png",
+   "whiskerL": "baby-awake-whiskerL.png",
+   "whiskerR": "baby-awake-whiskerR.png"
   }
  },
  "baby-sleep": {
@@ -56,6 +66,14 @@
    0.594470202922821,
    0.7219007313251495
   ],
+  "whiskerLRoot": [
+   0.43445777893066406,
+   0.5642324984073639
+  ],
+  "whiskerRRoot": [
+   0.5660776495933533,
+   0.5641946196556091
+  ],
   "bbox": [
    0.19306088984012604,
    0.1434367299079895,
@@ -66,7 +84,9 @@
    "primary": "baby-sleep-primary.png",
    "fixed": "baby-sleep-fixed.png",
    "secondary": "baby-sleep-secondary.png",
-   "tail": "baby-sleep-tail.png"
+   "tail": "baby-sleep-tail.png",
+   "whiskerL": "baby-sleep-whiskerL.png",
+   "whiskerR": "baby-sleep-whiskerR.png"
   }
  },
  "kid-awake": {
@@ -91,6 +111,14 @@
    0.59148108959198,
    0.6928344964981079
   ],
+  "whiskerLRoot": [
+   0.4366864860057831,
+   0.4847513437271118
+  ],
+  "whiskerRRoot": [
+   0.5638308525085449,
+   0.4847198724746704
+  ],
   "bbox": [
    0.22317008674144745,
    0.12230086326599121,
@@ -101,7 +129,9 @@
    "primary": "kid-awake-primary.png",
    "fixed": "kid-awake-fixed.png",
    "secondary": "kid-awake-secondary.png",
-   "tail": "kid-awake-tail.png"
+   "tail": "kid-awake-tail.png",
+   "whiskerL": "kid-awake-whiskerL.png",
+   "whiskerR": "kid-awake-whiskerR.png"
   }
  },
  "kid-sleep": {
@@ -126,6 +156,14 @@
    0.594470202922821,
    0.7219007313251495
   ],
+  "whiskerLRoot": [
+   0.43445777893066406,
+   0.5642324984073639
+  ],
+  "whiskerRRoot": [
+   0.5660776495933533,
+   0.5641946196556091
+  ],
   "bbox": [
    0.21356162428855896,
    0.23381304740905762,
@@ -136,7 +174,9 @@
    "primary": "kid-sleep-primary.png",
    "fixed": "kid-sleep-fixed.png",
    "secondary": "kid-sleep-secondary.png",
-   "tail": "kid-sleep-tail.png"
+   "tail": "kid-sleep-tail.png",
+   "whiskerL": "kid-sleep-whiskerL.png",
+   "whiskerR": "kid-sleep-whiskerR.png"
   }
  },
  "grown-awake": {
@@ -161,6 +201,14 @@
    0.59148108959198,
    0.6928344964981079
   ],
+  "whiskerLRoot": [
+   0.4366864860057831,
+   0.4847513437271118
+  ],
+  "whiskerRRoot": [
+   0.5638308525085449,
+   0.4847198724746704
+  ],
   "bbox": [
    0.22317008674144745,
    0.12230086326599121,
@@ -171,7 +219,9 @@
    "primary": "grown-awake-primary.png",
    "fixed": "grown-awake-fixed.png",
    "secondary": "grown-awake-secondary.png",
-   "tail": "grown-awake-tail.png"
+   "tail": "grown-awake-tail.png",
+   "whiskerL": "grown-awake-whiskerL.png",
+   "whiskerR": "grown-awake-whiskerR.png"
   }
  },
  "grown-sleep": {
@@ -196,6 +246,14 @@
    0.594470202922821,
    0.7219007313251495
   ],
+  "whiskerLRoot": [
+   0.43445777893066406,
+   0.5642324984073639
+  ],
+  "whiskerRRoot": [
+   0.5660776495933533,
+   0.5641946196556091
+  ],
   "bbox": [
    0.21356162428855896,
    0.23381304740905762,
@@ -206,7 +264,9 @@
    "primary": "grown-sleep-primary.png",
    "fixed": "grown-sleep-fixed.png",
    "secondary": "grown-sleep-secondary.png",
-   "tail": "grown-sleep-tail.png"
+   "tail": "grown-sleep-tail.png",
+   "whiskerL": "grown-sleep-whiskerL.png",
+   "whiskerR": "grown-sleep-whiskerR.png"
   }
  }
 }

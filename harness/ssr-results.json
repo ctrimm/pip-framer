@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-11-30T00:45:26.100Z",
+  "ranAt": "2026-11-30T01:08:23.914Z",
   "results": [
     {
       "rt": "PREVIEW",
@@ -7,7 +7,7 @@
       "mode": "inline",
       "stage": "auto",
       "ok": true,
-      "bytes": 8836
+      "bytes": 9248
     },
     {
       "rt": "PREVIEW",
@@ -15,7 +15,7 @@
       "mode": "inline",
       "stage": "grown",
       "ok": true,
-      "bytes": 8846
+      "bytes": 9256
     },
     {
       "rt": "PREVIEW",
@@ -39,7 +39,7 @@
       "mode": "inline",
       "stage": "auto",
       "ok": true,
-      "bytes": 8714
+      "bytes": 9541
     },
     {
       "rt": "PREVIEW",
@@ -47,7 +47,7 @@
       "mode": "inline",
       "stage": "grown",
       "ok": true,
-      "bytes": 8717
+      "bytes": 9549
     },
     {
       "rt": "PREVIEW",
@@ -71,7 +71,7 @@
       "mode": "inline",
       "stage": "auto",
       "ok": true,
-      "bytes": 10101
+      "bytes": 10012
     },
     {
       "rt": "PREVIEW",
@@ -79,7 +79,7 @@
       "mode": "inline",
       "stage": "grown",
       "ok": true,
-      "bytes": 10098
+      "bytes": 10117
     },
     {
       "rt": "PREVIEW",
@@ -103,7 +103,7 @@
       "mode": "inline",
       "stage": "auto",
       "ok": true,
-      "bytes": 8901
+      "bytes": 9314
     },
     {
       "rt": "CANVAS",
@@ -111,7 +111,7 @@
       "mode": "inline",
       "stage": "grown",
       "ok": true,
-      "bytes": 8896
+      "bytes": 9303
     },
     {
       "rt": "CANVAS",
@@ -119,7 +119,7 @@
       "mode": "pod",
       "stage": "auto",
       "ok": true,
-      "bytes": 8901
+      "bytes": 9314
     },
     {
       "rt": "CANVAS",
@@ -127,7 +127,7 @@
       "mode": "pod",
       "stage": "grown",
       "ok": true,
-      "bytes": 8896
+      "bytes": 9303
     },
     {
       "rt": "CANVAS",
@@ -135,7 +135,7 @@
       "mode": "inline",
       "stage": "auto",
       "ok": true,
-      "bytes": 8765
+      "bytes": 9588
     },
     {
       "rt": "CANVAS",
@@ -143,7 +143,7 @@
       "mode": "inline",
       "stage": "grown",
       "ok": true,
-      "bytes": 8754
+      "bytes": 9573
     },
     {
       "rt": "CANVAS",
@@ -151,7 +151,7 @@
       "mode": "pod",
       "stage": "auto",
       "ok": true,
-      "bytes": 8765
+      "bytes": 9588
     },
     {
       "rt": "CANVAS",
@@ -159,7 +159,7 @@
       "mode": "pod",
       "stage": "grown",
       "ok": true,
-      "bytes": 8754
+      "bytes": 9573
     },
     {
       "rt": "CANVAS",
@@ -167,7 +167,7 @@
       "mode": "inline",
       "stage": "auto",
       "ok": true,
-      "bytes": 9960
+      "bytes": 9857
     },
     {
       "rt": "CANVAS",
@@ -175,7 +175,7 @@
       "mode": "inline",
       "stage": "grown",
       "ok": true,
-      "bytes": 9956
+      "bytes": 9975
     },
     {
       "rt": "CANVAS",
@@ -183,7 +183,7 @@
       "mode": "pod",
       "stage": "auto",
       "ok": true,
-      "bytes": 9960
+      "bytes": 9857
     },
     {
       "rt": "CANVAS",
@@ -191,7 +191,7 @@
       "mode": "pod",
       "stage": "grown",
       "ok": true,
-      "bytes": 9956
+      "bytes": 9975
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "product": "Pip",
   "component": "component/Pip.tsx",
-  "ranAt": "2026-11-30T00:43:37.666Z",
+  "ranAt": "2026-11-30T01:06:28.347Z",
   "environment": {
     "runner": "harness/qa.mjs",
     "browser": "Chromium (Playwright, headless), timezone America/New_York",
@@ -20,32 +20,32 @@
           {
             "pet": "dog-baby",
             "stage": "baby",
-            "shapes": 10
+            "shapes": 11
           },
           {
             "pet": "dog-kid",
             "stage": "kid",
-            "shapes": 10
+            "shapes": 11
           },
           {
             "pet": "dog-grown",
             "stage": "grown",
-            "shapes": 10
+            "shapes": 11
           },
           {
             "pet": "cat-baby",
             "stage": "baby",
-            "shapes": 10
+            "shapes": 12
           },
           {
             "pet": "cat-kid",
             "stage": "kid",
-            "shapes": 10
+            "shapes": 12
           },
           {
             "pet": "cat-grown",
             "stage": "grown",
-            "shapes": 10
+            "shapes": 12
           },
           {
             "pet": "goldfish-baby",
@@ -75,12 +75,12 @@
           "goldfish-grown.webp"
         ],
         "layersPerPet": [
-          4,
-          4,
-          4,
-          4,
-          4,
-          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
           3,
           3,
           3
@@ -91,13 +91,25 @@
     },
     {
       "gate": 2,
-      "name": "Pupils track the cursor; blink cycle runs; tap produces squash + happy face",
+      "name": "Pupils track the cursor; blink cycle runs; tap produces squash + happy face; tongue pants, whiskers twitch, bubbles leave the fish's mouth",
       "pass": true,
       "evidence": {
+        "parts": {
+          "tongueValues": 297,
+          "whiskerValues": 328,
+          "maxWhisker": 9.03,
+          "bubbleSpawnDistances": [
+            1.3,
+            1.4,
+            1.3,
+            1.4
+          ],
+          "mouthAnchor": true
+        },
         "pupilOffsetCursorLeft": -1.43,
         "pupilOffsetCursorRight": 1.43,
         "pupilTravelClampUnits": 1.5,
-        "blinksIn8s": 2,
+        "blinksIn8s": 3,
         "tap": {
           "minScaleY": 0.8,
           "happyFace": true
@@ -125,7 +137,7 @@
           "feedEndedBy3s": true
         },
         "play": {
-          "playDelta": 35,
+          "playDelta": 34.99999999999999,
           "restDelta": -5,
           "activeAt4500ms": "play",
           "activeAt5500ms": null
@@ -221,9 +233,9 @@
           }
         },
         "liveNormal2hFrom80": {
-          "snacks": 71.99968811116537,
-          "play": 73.99976608337403,
-          "rest": 69.99961013895671
+          "snacks": 71.99969411105685,
+          "play": 73.99977058329264,
+          "rest": 69.99961763882108
         }
       }
     },
@@ -243,9 +255,9 @@
         },
         "afterReload": {
           "meters": {
-            "snacks": 54.9996764444987,
-            "play": 54.99975733337402,
-            "rest": 54.99959555562337
+            "snacks": 54.99966777777778,
+            "play": 54.99975083333333,
+            "rest": 54.999584722222224
           },
           "care": 5
         },
