@@ -62,7 +62,7 @@ are for those images, and only for the species and stage on screen.
 | Decay speed | Chill ×0.5, Normal ×1, Needy ×2. |
 | Night sleep | On/off. |
 | Sleep from / Sleep to | Night window in the visitor's local time, 24-hour, half-hour steps (default 22–7). |
-| Greeting | Bubble on a visitor's first visit and after 8+ hours away. Empty = none. |
+| Greeting | Bubble on a visitor's first visit and after 8+ hours away. `{name}` becomes the pet's name. Empty = none. |
 | Grows up | Yes: Baby → Kid → Grown as visitors care for it. No: stays one size. |
 | Stage | Auto (earned by care; stays Baby when Grows up is off) or fix Baby / Kid / Grown. |
 | On tap | Trick + hearts (default), Hearts, or Squash only. |

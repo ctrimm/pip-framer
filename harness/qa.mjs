@@ -622,6 +622,53 @@ const fixture = (pets, at = DAY) => `fixture.html?qa=1&at=${encodeURIComponent(a
     console.log(`${extra.keyboard.pass ? "PASS" : "FAIL"}  extra. Keyboard: pet and buttons are tab stops with visible focus; Enter feeds`)
 }
 {
+    // Regression (BUGS.md B1/B2): during Play and tap tricks the pet's position stays
+    // finite and its body centre stays inside its own habitat, every frame.
+    const pets = ["dog", "cat", "goldfish"].map((species) => ({ species, petId: `in-${species}`, petName: species, w: 300, h: 340, greeting: "" }))
+    const o = await open(fixture(pets), { viewport: { width: 1000, height: 420 } })
+    await o.page.waitForTimeout(600)
+    await o.page.evaluate(() => {
+        window.__inside = { frames: 0, nonFinite: 0, outside: 0, worst: null }
+        const f = () => {
+            for (const [i, svg] of [...document.querySelectorAll(".pet-slot svg[data-stage]")].entries()) {
+                const pos = svg.querySelector("[data-pos]")
+                const trick = svg.querySelector("[data-trick]")
+                const h = Number(svg.querySelector("[data-h]")?.getAttribute("data-h") || 100)
+                const fish = i === 2 // pets are dog, cat, goldfish in slot order
+                if (/NaN|Infinity/.test(pos.getAttribute("transform") || "")) window.__inside.nonFinite++
+                const m = trick.getScreenCTM()
+                const pt = new DOMPoint(0, fish ? 0 : -h / 2).matrixTransform(m)
+                const sm = svg.getScreenCTM() // the 200×160 habitat viewBox on screen
+                const a0 = new DOMPoint(0, 0).matrixTransform(sm)
+                const a1 = new DOMPoint(200, 160).matrixTransform(sm)
+                const r = { left: a0.x, top: a0.y, right: a1.x, bottom: a1.y, width: a1.x - a0.x, height: a1.y - a0.y }
+                if (pt.x < r.left || pt.x > r.right || pt.y < r.top || pt.y > r.bottom) {
+                    window.__inside.outside++
+                    window.__inside.worst = { x: Math.round(pt.x - r.left), y: Math.round(pt.y - r.top), w: Math.round(r.width), h: Math.round(r.height) }
+                }
+            }
+            window.__inside.frames++
+            if (!window.__inside.stop) requestAnimationFrame(f)
+        }
+        requestAnimationFrame(f)
+    })
+    for (let k = 0; k < 5; k++) {
+        await o.page.evaluate(() => window.__pip.forEach((h) => h.play()))
+        await o.page.waitForTimeout(900)
+        await o.page.evaluate(() => window.__pip.forEach((h) => h.play())) // Stop
+        await o.page.waitForTimeout(150)
+    }
+    for (let k = 0; k < 2; k++) {
+        await o.page.evaluate(() => window.__pip.forEach((h) => h.tap()))
+        await o.page.waitForTimeout(1300)
+    }
+    const r = await o.page.evaluate(() => ((window.__inside.stop = true), window.__inside))
+    await o.ctx.close()
+    extra.staysInside = { ...r, pass: r.frames > 60 && r.nonFinite === 0 && r.outside === 0 }
+    console.log(`${extra.staysInside.pass ? "PASS" : "FAIL"}  extra. Pet stays finite and inside its habitat through Play and tap tricks`)
+    if (!extra.staysInside.pass) console.log("      ", JSON.stringify(r))
+}
+{
     const pets = ["dog", "cat", "goldfish"].map((species) => ({ species, petId: `s-${species}`, mode: "inline", size: 100, w: 120, h: 150, showMeters: false, visitorButtons: "none", greeting: "", petName: "", habitatStyle: "card", stage: "grown" }))
     const o = await open(fixture(pets), { viewport: { width: 600, height: 300 } })
     await o.page.waitForTimeout(600)
@@ -643,4 +690,4 @@ const out = {
 }
 fs.writeFileSync(path.join(here, "qa-results.json"), JSON.stringify(out, null, 2) + "\n")
 console.log(`\n${results.filter((r) => r.pass).length}/${results.length} gates pass → harness/qa-results.json`)
-process.exit(out.allPass && extra.keyboard.pass ? 0 : 1)
+process.exit(out.allPass && extra.keyboard.pass && extra.staysInside.pass ? 0 : 1)

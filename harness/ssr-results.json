@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-11-30T01:19:22.315Z",
+  "ranAt": "2026-12-13T15:27:51.801Z",
   "results": [
     {
       "rt": "PREVIEW",
@@ -7,7 +7,7 @@
       "mode": "inline",
       "stage": "auto",
       "ok": true,
-      "bytes": 9269
+      "bytes": 9335
     },
     {
       "rt": "PREVIEW",
@@ -15,7 +15,7 @@
       "mode": "inline",
       "stage": "grown",
       "ok": true,
-      "bytes": 9277
+      "bytes": 9324
     },
     {
       "rt": "PREVIEW",
@@ -39,7 +39,7 @@
       "mode": "inline",
       "stage": "auto",
       "ok": true,
-      "bytes": 9562
+      "bytes": 9609
     },
     {
       "rt": "PREVIEW",
@@ -47,7 +47,7 @@
       "mode": "inline",
       "stage": "grown",
       "ok": true,
-      "bytes": 9570
+      "bytes": 9594
     },
     {
       "rt": "PREVIEW",
@@ -71,7 +71,7 @@
       "mode": "inline",
       "stage": "auto",
       "ok": true,
-      "bytes": 10033
+      "bytes": 9878
     },
     {
       "rt": "PREVIEW",
@@ -79,7 +79,7 @@
       "mode": "inline",
       "stage": "grown",
       "ok": true,
-      "bytes": 10138
+      "bytes": 9996
     },
     {
       "rt": "PREVIEW",

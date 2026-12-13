@@ -401,7 +401,8 @@ function PetSprite({ species, stage, pose, uid, mood, happy, size }: { species: 
     const ox = fish ? (pm.fish as [number, number])[0] * C : ((pm.bbox[0] + pm.bbox[2]) / 2) * C
     const oy = fish ? (pm.fish as [number, number])[1] * C : pm.bbox[3] * C
     const tint = (l: Layer) => (l === "primary" || l === "tail" ? `url(#${uid}-tp)` : l === "secondary" ? `url(#${uid}-ts)` : undefined)
-    const layers = pm.order.filter((l) => l !== "back" && l !== "glass")
+    // A sleeping pet keeps its tongue in
+    const layers = pm.order.filter((l) => l !== "back" && l !== "glass" && !(pose === "sleep" && l === "tongue"))
     return (
         <g
             data-h={((pm.bbox[3] - pm.bbox[1]) * C).toFixed(1)}
@@ -521,7 +522,7 @@ const DEFAULTS: PipProps = {
     nightSleep: true,
     sleepFrom: 22,
     sleepTo: 7,
-    greeting: "Hi! I'm Pip. Stay a while?",
+    greeting: "Hi! I'm {name}. Stay a while?",
     stage: "auto",
     grows: true,
     tapReaction: "trick",
@@ -544,6 +545,11 @@ function petTopY(species: Species, stage: Stage, size: number): number {
         return (pm.bbox[1] - (pm.fish as [number, number])[1]) * C
     }
     return -STAGE_HEIGHT[stage] * size
+}
+
+/** The greeting with `{name}` swapped for the pet's name ("Pip" when the name is empty). */
+function greetingText(greeting: string, name: string): string {
+    return greeting.split("{name}").join(name.trim() || "Pip")
 }
 
 const HEART = "M0,3 C-6,-2 -5,-7 -2.6,-7 C-1.2,-7 0,-6 0,-4.8 C0,-6 1.2,-7 2.6,-7 C5,-7 6,-2 0,3 Z"
@@ -1039,7 +1045,10 @@ export default function Pip(incoming: Partial<PipProps>) {
             else pos.nearSince = 0
             const watching = near && ts - pos.nearSince > 600
             const act = activityRef.current
-            const actT = act ? (ts - act.start) / 1000 : 0
+            // rAF's frame timestamp can predate an activity started mid-frame (act.start
+            // comes from performance.now()), so clamp: a negative actT indexed
+            // act.targets[-1] and turned the pet's x into NaN for good.
+            const actT = act ? Math.max(0, (ts - act.start) / 1000) : 0
 
             // ── Position ────────────────────────────────────────────────
             if (fish) {
@@ -1103,6 +1112,11 @@ export default function Pip(incoming: Partial<PipProps>) {
             if (fish && !asleepNow) {
                 const vx = pos.x - (pos.px ?? pos.x)
                 if (Math.abs(vx) > 0.02) pos.face = vx > 0 ? 1 : -1
+            }
+            if (!Number.isFinite(pos.x) || !Number.isFinite(pos.y)) {
+                // Never let a bad frame strand the pet at the SVG origin
+                pos.x = fish ? bowl.rest.x : 100
+                pos.y = fish ? bowl.rest.y : 140
             }
             pos.px = pos.x
             const scale = 1 // sprite size is baked into PetSprite (stage × Size)
@@ -1453,7 +1467,7 @@ export default function Pip(incoming: Partial<PipProps>) {
                 </button>
             )}
             {showGreeting && (
-                <div role="status" style={{ position: "absolute", left: "50%", top: compact ? 30 : 38, transform: "translateX(-50%)", maxWidth: "86%", padding: "6px 12px", borderRadius: 14, fontSize: compact ? 12 : 13, fontWeight: 500, lineHeight: 1.35, textAlign: "center", background: isDark(p.habitatColor) ? "rgba(255,255,255,0.92)" : "#FFFFFF", color: "#2A2018", boxShadow: "0 2px 10px rgba(0,0,0,0.12)", zIndex: 2 }}>{p.greeting}</div>
+                <div role="status" style={{ position: "absolute", left: "50%", top: compact ? 30 : 38, transform: "translateX(-50%)", width: "max-content", maxWidth: "86%", boxSizing: "border-box", padding: "6px 12px", borderRadius: 14, fontSize: compact ? 12 : 13, fontWeight: 500, lineHeight: 1.35, textAlign: "center", background: isDark(p.habitatColor) ? "rgba(255,255,255,0.92)" : "#FFFFFF", color: "#2A2018", boxShadow: "0 2px 10px rgba(0,0,0,0.12)", zIndex: 2 }}>{greetingText(p.greeting, p.petName)}</div>
             )}
             <button type="button" onClick={tapPet} aria-label={label} style={{ position: "relative", flex: 1, minHeight: 0, width: "100%", border: "none", padding: 0, background: "transparent", display: "block", borderRadius: 12 }}>
                 <svg
@@ -1502,8 +1516,12 @@ export default function Pip(incoming: Partial<PipProps>) {
                         {fish && <circle r={24} fill="none" stroke="#F2C94C" strokeWidth={3} />}
                     </g>
                     <g data-pos="" transform={`translate(${geo ? geo.rest.x : 100},${geo ? geo.rest.y : 140})`}>
-                        <motion.g animate={body} initial={false} style={{ originX: 0.5, originY: fish ? 0.5 : 1 }}>
-                            <motion.g data-trick="" animate={trick} initial={false} style={{ originX: 0.5, originY: 0.5 }}>
+                        {/* Origins are explicit px in the pet's local frame (feet at 0,0;
+                            fish centred on 0,0). Fractional origins resolve against getBBox,
+                            which includes the whole unclipped sprite atlas, so flips and
+                            squashes pivoted far outside the pet. */}
+                        <motion.g animate={body} initial={false} style={{ originX: "0px", originY: "0px" }}>
+                            <motion.g data-trick="" animate={trick} initial={false} style={{ originX: "0px", originY: fish ? "0px" : `${(petTopY(p.species, stage, sizeK) / 2).toFixed(1)}px` }}>
                                 <PetSprite species={p.species} stage={stage} pose={asleep ? "sleep" : "awake"} uid={uid} mood={mood} happy={happy} size={sizeK} />
                             </motion.g>
                         </motion.g>
@@ -1634,7 +1652,7 @@ addPropertyControls(Pip, {
     nightSleep: { type: ControlType.Boolean, title: "Night sleep", defaultValue: DEFAULTS.nightSleep, description: "Pip sleeps during the hours below, in the visitor's local time." },
     sleepFrom: { type: ControlType.Number, title: "Sleep from", min: 0, max: 23.5, step: 0.5, unit: "h", defaultValue: DEFAULTS.sleepFrom, description: "Visitor's local time, 24-hour clock.", hidden: (x: PipProps) => !x.nightSleep },
     sleepTo: { type: ControlType.Number, title: "Sleep to", min: 0, max: 23.5, step: 0.5, unit: "h", defaultValue: DEFAULTS.sleepTo, hidden: (x: PipProps) => !x.nightSleep },
-    greeting: { type: ControlType.String, title: "Greeting", defaultValue: DEFAULTS.greeting, displayTextArea: true, description: "Shown on a visitor's first visit, and when they come back after 8+ hours." },
+    greeting: { type: ControlType.String, title: "Greeting", defaultValue: DEFAULTS.greeting, displayTextArea: true, description: "Shown on a visitor's first visit, and when they come back after 8+ hours. {name} becomes the pet's name." },
     grows: { type: ControlType.Boolean, title: "Grows up", enabledTitle: "Yes", disabledTitle: "No", defaultValue: DEFAULTS.grows, description: "Yes: Baby → Kid → Grown as visitors care for it. No: stays one size." },
     stage: { type: ControlType.Enum, title: "Stage", options: ["auto", "baby", "kid", "grown"], optionTitles: ["Auto", "Baby", "Kid", "Grown"], defaultValue: DEFAULTS.stage, description: "Auto follows Grows up (stays Baby when off). Pick a stage to fix it." },
     tapReaction: { type: ControlType.Enum, title: "On tap", options: ["trick", "hearts", "squash"], optionTitles: ["Trick + hearts", "Hearts", "Squash only"], defaultValue: DEFAULTS.tapReaction, description: "What Pip does when a visitor clicks it. Visitors who prefer reduced motion never get the trick." },

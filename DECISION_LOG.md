@@ -108,3 +108,21 @@ contradicts it; never let an unevidenced call harden into lore.
     headless Chromium running at 30 fps. The runtime logic is unchanged
     (types and docs only), so the committed `qa-results.json` was kept from
     the last full run.
+- **D18: Bug bash fixes (2026-12-13).** Hands-on testing found six bugs,
+  logged in `BUGS.md`; B1–B5 are fixed.
+  - Trick and squash pivots are now explicit pixels in the pet's frame.
+    getBBox includes the whole sprite atlas, so fractional origins pivoted
+    far away from the pet.
+  - Play's elapsed time is clamped at 0, which fixes a rare NaN position.
+  - The greeting bubble is sized to its text, and the Greeting control takes
+    a `{name}` token.
+  - The sleeping dog no longer shows its tongue.
+
+  QA on this change:
+  - A new QA extra checks the pet stays finite and inside its habitat. It
+    fails on the old build and passes now.
+  - Gates 1–11 pass, plus both extras, and SSR is 24/24.
+  - Gate 12 is still limited by this container's 30 fps headless Chromium:
+    p50 16.7 ms and p95 33.3 ms.
+  - `qa-results.json` is from this run. Re-run gate 12 on a desktop browser
+    before submission.
