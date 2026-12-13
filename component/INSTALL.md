@@ -102,7 +102,44 @@ are for those images, and only for the species and stage on screen.
 - Reduced motion (`prefers-reduced-motion`): no wandering, no play vignettes,
   no tap tricks, no hop-in. Blinks, feeding and naps still work, and Play applies its meter
   change with one gentle bounce.
-- Keyboard: the pet itself is a button (Enter or Space pets it or wakes it), then
-  Feed, Play, Nap. Focus rings are visible.
 - Private browsing or blocked storage: Pip still works for the visit and simply
   won't remember it.
+
+## 6. Accessibility
+
+Pip is interactive content, not decoration, so it is fully exposed to
+assistive technology:
+
+- **The pet is a button.** Its label reads the name, species, mood and what a
+  tap does, for example "Biscuit, a dog, feeling content. Tap to pet."
+  Enter or Space pets it or wakes it.
+- **Feed, Play and Nap** are real buttons in tab order after the pet. Focus
+  rings are visible.
+- **Meters** use `role="meter"` with their current value, and the greeting
+  bubble is a `role="status"` message.
+- **Sprites, eyes, hearts, bubbles and props** are `aria-hidden`, so screen
+  readers skip them.
+- **Corner pod:** visitors can hide it with the × when "Visitors can hide pod"
+  is on. The × has its own label ("Hide Biscuit").
+
+**Reduced motion.** Pip follows the visitor's `prefers-reduced-motion` setting
+and updates live if they change it. With reduced motion on:
+
+- no wandering, no hop-in, no tap tricks and no play vignettes;
+- blinks, feeding and naps still work;
+- Play still applies its meter change, with one gentle bounce.
+
+There is no override: visitors who ask for less motion always get the calm
+version.
+
+## 7. What Pip touches on your page
+
+Pip only reads and writes its own rendered output. The only page-level things
+it uses are:
+
+- the tab's visibility, to pause while hidden;
+- `pagehide`, to save the visitor's pet;
+- in Corner pod mode, its own pod element added to the page body.
+
+It never queries, measures or changes your other elements. Pet state lives in
+the visitor's own browser under `localStorage["pip-pet:<Pet ID>"]`.

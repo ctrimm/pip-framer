@@ -79,3 +79,32 @@ contradicts it; never let an unevidenced call harden into lore.
   plus floating hearts (On tap: Trick + hearts / Hearts / Squash only). Tricks
   are cosmetic: no meter or care-point change, so tapping can't be farmed.
   Under reduced motion only the squash and a fade of hearts remain.
+- **D17: Framer review rules applied (2026-12-13).** The Framer moderator
+  review of Snowdrift set three rules, recorded in
+  `docs/FRAMER_COMPONENT_RULES.md`. Pip now meets all three:
+  1. **DOM scope.** Pip only touches its own output.
+     - It reads and writes its own SVG through refs.
+     - Page-level use is limited to tab visibility, `pagehide` and the pod's
+       own portal. The file header and INSTALL §7 document this.
+  2. **No `any`.**
+     - The QA and window globals now have typed interfaces: `PipQAWindow`,
+       `PipQAOptions`, `PipQAHandle`, `PipQALib`. The `pip:saved` event uses
+       `PipSavedDetail`.
+     - Fields that were patched on at runtime are typed: `PetPos.px`, and
+       `lastChomp`, `lastPounce` and `burst` on `Activity`.
+     - `hidden` callbacks take `PipProps`. The generated sprite table no
+       longer needs a cast; `embed_sprites.mjs` was updated to match.
+     - Strict `tsc` is clean.
+  3. **Descriptions and docs.**
+     - Every non-obvious control has a description.
+     - The JSDoc and a new INSTALL §6 document Pip as interactive content
+       (button label, meters, status bubble) and describe the reduced-motion
+       behaviour.
+
+  QA on this change:
+  - Gates 1–11 pass, plus the keyboard extra and SSR 24/24.
+  - Gate 12 (frame budget) fails, but the pre-change commit fails it
+    identically in this container. Frames lock at 33.3 ms, which is this
+    headless Chromium running at 30 fps. The runtime logic is unchanged
+    (types and docs only), so the committed `qa-results.json` was kept from
+    the last full run.
