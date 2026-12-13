@@ -4,3 +4,5 @@ dist/
 *.log
 harness/node_modules/
 harness/dist/
+__pycache__/
+*.pyc

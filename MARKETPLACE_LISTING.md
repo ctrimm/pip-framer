@@ -43,8 +43,8 @@ leak.
 Around 20 plain-English controls: species, name, colours, size, habitat
 style, how needy Pip is (decay speed), night hours, the greeting bubble, and
 a stage override for showing off the grown-up. Reduced-motion visitors get a
-calm Pip that still blinks, eats, and naps. No audio, no network calls, no
-dependencies beyond Framer's own.
+calm Pip that still blinks, eats, and naps. No audio, no tracking, no
+dependencies beyond Framer's own; the clay artwork loads from Framer's CDN.
 
 More from Ignite Bright:
 • Turnaround — before & after gallery component ($18)
