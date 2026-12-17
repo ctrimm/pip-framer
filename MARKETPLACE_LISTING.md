@@ -15,42 +15,28 @@ A pet that lives on your website
 **Description**
 Your site, but it wags when people come back.
 
-Pip is a tiny pet that lives on your pages — a dog, a cat, or a goldfish in a
-bowl. It watches your visitors' cursors, hops when they tap it, and does the
-thing no other site pet does: it remembers them.
+Meet Pip: a tiny pet that moves into your website and immediately makes itself at home. Pick a dog, a cat, or a goldfish in a bowl. Pip watches your visitors' cursors like they might be snacks, does a happy hop when tapped, and — here's the good part — remembers your regulars. Come back tomorrow and Pip is genuinely glad to see you. Or hungry. Possibly both.
 
 Feed it. Play with it. Put it to bed.
-• Three meters — Snacks, Play, Rest — run down in real time, so a regular
-  visitor is greeted by a pet that's glad, hungry, or ready for a game
-• Care makes Pip grow: three stages, from baby to grown, earned by feeding
-  and playing across visits
-• At night Pip sleeps (by your visitor's clock), and a neglected Pip just
-  gets sleepy — it always recovers with a snack and a game
+• Three little meters (Snacks, Play, Rest) tick down in real time, so every visit starts with a mood
+• Good care makes Pip grow — baby, kid, then full grown-up, earned one snack at a time
+• At night, Pip sleeps. Neglect Pip and it just gets sleepy, never sick, never dramatic. A snack and a game and all is forgiven
 
 Three species, one component:
-• Dog — tail wags faster when it's happy, tongue out when it's thrilled
-• Cat — tail flicks, ear twitches, pounces at cursors that wander close
-• Goldfish — swims its bowl, follows visitors hoping for flakes, blows bubbles
+• Dog — wags faster when happy, tongue out when absolutely thrilled
+• Cat — tail flicks, ears twitch, pounces at cursors that wander too close
+• Goldfish — patrols its bowl, follows visitors around hoping for flakes, blows bubbles about it
 
-Made for the pages that need a heartbeat: heroes, 404s, empty states,
-thank-you pages, portfolios, and the corner of any site that wants regulars.
-Place Pip inline, or let it live in a corner pod your visitors can tuck away.
+Perfect for heroes, 404 pages, empty states, thank-you pages, portfolios — anywhere that could use a heartbeat. Drop Pip right into the page, or tuck it into a corner pod where it can peek out at passersby.
 
-Private by design: Pip's memory lives in each visitor's own browser. No
-accounts, no tracking, no data collected — nothing to disclose, nothing to
-leak.
+And Pip keeps secrets: everything it remembers lives in each visitor's own browser. No accounts, no tracking, nothing collected, nothing to disclose.
 
-Around 20 plain-English controls: species, name, colours, size, habitat
-style, how needy Pip is (decay speed), night hours, the greeting bubble, and
-a stage override for showing off the grown-up. Reduced-motion visitors get a
-calm Pip that still blinks, eats, and naps. No audio, no tracking, no
-dependencies beyond Framer's own; the clay artwork loads from Framer's CDN.
+Make it yours with around 20 friendly controls — species, name, colours, size, how needy Pip gets, bedtime hours, even a grown-up preview. Visitors who prefer reduced motion get a calm Pip that still blinks, eats, and naps.
 
 More from Ignite Bright:
-• Turnaround — before & after gallery component ($18)
-• Groundsmith — landscaping scenes & elements for Framer ($29)
+• Snowdrift — realistic snow that piles up (free)
+• Turnaround Image — before & after gallery component ($5)
 • Porthole — 60 image masks & matching frames ($12)
-• Waymark — free link-in-bio template, ten styles
 
 **Categories:** Components / Interactive (pick the closest live options at submission)
 
@@ -63,6 +49,10 @@ More from Ignite Bright:
 - `05-controls`: the properties panel (buyers buy controls)
 - `06-start-here`: the Start Here page
 - `demo.gif`: a feed + play moment (capture at build)
+- `00-cover-padded.png`: crop-safe padded cover (1600x1000) — upload this one first
+- `02-care-canvas.png`: 02-care centered on a 1440x900 cream canvas (source is 340x390)
+- `demo.mp4`: 20s interaction demo recorded on the live preview, 2026-12-16
+- `demo-corner.mp4`: 20s corner-pod demo (Biscuit), recorded 2026-12-16
 
 **Before submitting (Cory)**
 - The demo page must be the published preview, working end to end —
